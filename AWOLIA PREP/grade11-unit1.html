@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 11 Unit 1: Relations and Functions | Awolia Prep</title>
+<link rel="stylesheet" href="units-style.css">
+<script>
+  window.MathJax = { tex: { inlineMath: [['$', '$']] } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+</head>
+<body>
+
+      <header class="main-header">
+
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                Awolia<span>Prep.</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="mathematics.html">Mathematics</a></li>
+            </ul>
+
+            <a href="#" class="login-btn">Login</a>
+
+        </nav>
+
+    </header>
+
+<div class="units">
+  <a href="">Unit 2</a>
+  <a href="">Unit 3</a>
+
+</div>
+
+<main>
+<nav>
+  <div class="links">
+  <a href="#s1">1.1 Relations</a>
+  <a href="#s2">1.2 Inverse of relations and their graphs</a>
+  <a href="#s3">1.3 Types of functions</a>
+  <a href="#s4">1.4 Composition of functions</a>
+  <a href="#s5">1.5 Inverse functions and their graphs</a>
+  <a href="#s6">1.6 Applications</a>
+  <a href="#review">Review questions</a>
+  </div>
+</nav>
+
+<section id="s1">
+<h2>1.1 Relations</h2>
+<p>A <b>relation</b> is a set of ordered pairs (x, y). The <b>domain</b> is the set of x values and the <b>range</b> is the set of y values.</p>
+<p>Example: R = {(1, 2), (2, 4), (3, 6)} has domain {1, 2, 3} and range {2, 4, 6}.</p>
+<details><summary>Try: domain and range of y = √(x − 3)</summary><p>Domain: x ≥ 3. Range: y ≥ 0.</p></details>
+<h3>More on relations</h3>
+<p>A relation can be shown as a set of pairs, a table, an arrow diagram, a rule or a graph. Inequalities give a shaded region: use a solid line for ≤ or ≥, and a dashed line for &lt; or &gt;.</p>
+<p><b>Worked example:</b> graph R = {(x, y): y ≤ x + 1 and y ≤ 2 − x}.<br>1. Draw both lines solid.<br>2. The lines meet where x + 1 = 2 − x, so at (0.5, 1.5).<br>3. Shade below both lines.<br>Domain: all real numbers. Range: y ≤ 1.5.</p>
+<details><summary>Try: range of y = x² − 4</summary><p>y ≥ −4</p></details>
+<details><summary>Try: domain of y = 1 / √(x + 2)</summary><p>x &gt; −2</p></details>
+</section>
+
+<section id="s2">
+<h2>1.2 Inverse of relations and their graphs</h2>
+<p>To get the inverse R⁻¹, swap x and y in every pair. The domain and range swap too. The graph of R⁻¹ is the reflection of R in the line y = x.</p>
+<details><summary>Try: inverse of {(0, 5), (2, −1)}</summary><p>{(5, 0), (−1, 2)}</p></details>
+<p><b>Worked example:</b> find the inverse of R = {(x, y): y &gt; 2x + 1}.<br>Swap: x &gt; 2y + 1. Solve: y &lt; (x − 1) / 2.</p>
+<details><summary>Try: inverse of y = x + 7</summary><p>y = x − 7</p></details>
+<details><summary>Try: if the domain of R is x ≥ 0, what is the range of R⁻¹?</summary><p>y ≥ 0</p></details>
+</section>
+
+<section id="s3">
+<h2>1.3 Types of functions</h2>
+<p>A <b>function</b> is a relation where each x has exactly one y.</p>
+<ul>
+<li><b>One-to-one:</b> different inputs give different outputs.</li>
+<li><b>Onto:</b> every element of the codomain is an output.</li>
+<li><b>Even:</b> f(−x) = f(x). <b>Odd:</b> f(−x) = −f(x).</li>
+<li><b>Modulus:</b> f(x) = |x|.</li>
+<li><b>Greatest integer:</b> ⌊x⌋ is the largest integer not above x.</li>
+</ul>
+<details><summary>Try: is f(x) = x² one-to-one on all real numbers?</summary><p>No, because f(2) = f(−2) = 4.</p></details>
+<details><summary>Try: is f(x) = x³ even or odd?</summary><p>Odd, because f(−x) = −x³ = −f(x).</p></details>
+<h3>More types</h3>
+<ul><li><b>Power:</b> f(x) = axⁿ, with a ≠ 0.</li><li><b>Signum:</b> gives 1 if x &gt; 0, 0 if x = 0, and −1 if x &lt; 0.</li><li><b>Bijective:</b> both one-to-one and onto.</li></ul>
+<p><b>Worked example:</b> show f(x) = 5x − 2 is one-to-one.<br>Let f(a) = f(b). Then 5a − 2 = 5b − 2, so a = b.</p>
+<p><b>Graph test:</b> a graph is a function if no vertical line cuts it twice. It is one-to-one if no horizontal line cuts it twice.</p>
+<details><summary>Try: find ⌊3.7⌋ and ⌊−2.3⌋</summary><p>3 and −3</p></details>
+<details><summary>Try: range of f(x) = |x − 1| + 2</summary><p>y ≥ 2</p></details>
+</section>
+
+<section id="s4">
+<h2>1.4 Composition of functions</h2>
+<p>(f ∘ g)(x) = f(g(x)). Apply g first, then f.</p>
+<p>Example: if f(x) = 2x + 1 and g(x) = x², then f(g(x)) = 2x² + 1.</p>
+<details><summary>Try: find g(f(x)) for the same functions</summary><p>(2x + 1)² = 4x² + 4x + 1</p></details>
+<p><b>Worked example:</b> f(x) = √x and g(x) = x − 4.<br>f(g(x)) = √(x − 4), domain x ≥ 4.<br>g(f(x)) = √x − 4, domain x ≥ 0.<br>So the order matters.</p>
+<details><summary>Try: f(x) = x + 2, find f(f(x))</summary><p>x + 4</p></details>
+</section>
+
+<section id="s5">
+<h2>1.5 Inverse functions and their graphs</h2>
+<p>f has an inverse function when it is one-to-one and onto. Write y = f(x), swap x and y, then solve for y. Also f(f⁻¹(x)) = x.</p>
+<details><summary>Try: inverse of f(x) = 3x − 6</summary><p>x = 3y − 6, so f⁻¹(x) = (x + 6) / 3.</p></details>
+<p><b>Worked example:</b> f(x) = (2x + 1) / (x − 3), x ≠ 3.<br>x = (2y + 1) / (y − 3)<br>xy − 3x = 2y + 1<br>y(x − 2) = 3x + 1<br>f⁻¹(x) = (3x + 1) / (x − 2), x ≠ 2.</p>
+<details><summary>Try: inverse of f(x) = x² for x ≥ 0</summary><p>f⁻¹(x) = √x, x ≥ 0</p></details>
+</section>
+
+<section id="s6">
+<h2>1.6 Applications</h2>
+<p>Functions model how one quantity depends on another, such as cost on distance.</p>
+<details><summary>Try: a taxi charges 50 plus 20 per km. Find the cost of 7 km.</summary><p>C(x) = 50 + 20x, so C(7) = 190.</p></details>
+<p><b>Worked example:</b> a rectangle has a perimeter of 20 m. With width x, the length is 10 − x, so the area is A(x) = x(10 − x), where 0 &lt; x &lt; 10. The largest area is 25 m² at x = 5.</p>
+<details><summary>Try: write °F as a function of °C, then find its inverse</summary><p>F = 9C/5 + 32, and C = 5(F − 32)/9</p></details>
+</section>
+
+<section id="review">
+<h2>Review questions</h2>
+<details><summary>1. Is {(1, 3), (1, 4)} a function?</summary><p>No. The input 1 has two outputs.</p></details>
+<details><summary>2. Domain of f(x) = 1 / (x − 5)</summary><p>All real numbers except 5.</p></details>
+<details><summary>3. If f(x) = x + 4 and g(x) = 3x, find f(g(2))</summary><p>g(2) = 6, so f(6) = 10.</p></details>
+<details><summary>4. Inverse of f(x) = x³ + 1</summary><p>f⁻¹(x) = ∛(x − 1)</p></details>
+<details><summary>5. Is f(x) = x⁴ − x² even or odd?</summary><p>Even, because f(−x) = f(x).</p></details>
+<details><summary>6. Domain of √(9 − x²)</summary><p>−3 ≤ x ≤ 3</p></details>
+<details><summary>7. If f(x) = 2x and g(x) = x − 5, find (f ∘ g)⁻¹(x)</summary><p>f(g(x)) = 2x − 10, so the inverse is (x + 10) / 2.</p></details>
+</section>
+<section class="downloads">
+
+  <section id="quiz-section">
+  <h2>Interactive Practice Quiz</h2>
+  <div id="unit1-quiz"></div>
+</section>
+  <h2>Downloads</h2>
+  <p><a href="grade11-unit1-notes.pdf" download>Download short notes (PDF)</a></p>
+  <p><a href="grade11-unit1-practice.pdf" download>Practice questions (PDF)</a></p>
+</section>
+<section id="quiz-section">
+  <h2>Practice Quiz</h2>
+  <div id="unit1-quiz"></div>
+</section>
+<script>
+  window.MathJax = { tex: { inlineMath: [['$', '$']] } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+<script src="quiz.js"></script>
+<script>
+  new UnitQuiz("unit1-quiz", "Unit 1 Quiz", [
+    {
+      q: "Let $A = \\{1,2,3,4\\}$ and $B = \\{a,b\\}$. How many non-empty relations from $A$ to $B$ are NOT functions?",
+      opts: ["$239$", "$240$", "$255$", "$256$"],
+      ans: 0,
+      hint: "$(2^{8} - 1) - 2^{4}$",
+      exp: "Total non-empty relations = 255; functions = 16; difference = 239."
+    }
+  ]);
+</script>
+</main>
+
+
+<script src="quiz.js"></script>
+<script src="unit1-questions.js"></script>
+<script>
+  new UnitQuiz("unit1-quiz", "Unit 1 Quiz", unit1Questions);
+</script>
+</body>
+</html>

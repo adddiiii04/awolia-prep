@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 12 Unit 4: Introduction to Linear Programming | Awolia Prep</title>
+<link rel="stylesheet" href="units-style.css">
+</head>
+<body>
+
+      <header class="main-header">
+
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                Awolia<span>Prep.</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="mathematics.html">Mathematics</a></li>
+            </ul>
+
+            <a href="#" class="login-btn">Login</a>
+
+        </nav>
+
+    </header>
+
+
+
+<main>
+<nav>
+  <div class="links">
+  <a href="#s1">4.1 Revision on linear graphs</a>
+  <a href="#s2">4.2 Systems of linear inequalities</a>
+  <a href="#s3">4.3 Maximum and minimum values</a>
+  <a href="#s4">4.4 Applications</a>
+  <a href="#s5">4.5 Solving with a spreadsheet</a>
+  <a href="#review">Review questions</a>
+  </div>
+</nav>
+<section id="s1">
+<h2>4.1 Revision on linear graphs</h2>
+<p>A line can be written y = mx + c (slope m, y-intercept c) or ax + by = c. To draw it, find the two intercepts and join them.</p>
+<p><b>Worked example:</b> for 2x + 3y = 6, the intercepts are (3, 0) and (0, 2).</p>
+<details><summary>Try: intercepts of 4x + 2y = 8</summary><p>(2, 0) and (0, 4)</p></details>
+</section>
+<section id="s2">
+<h2>4.2 Systems of linear inequalities</h2>
+<p>For each inequality, draw the boundary (solid for ≤ or ≥, dashed for &lt; or &gt;), test a point such as (0, 0) if it is not on the line, and shade the true side. The <b>feasible region</b> is where all the shading overlaps.</p>
+<p><b>Worked example:</b> x + y ≤ 4, x + 3y ≤ 6, x ≥ 0, y ≥ 0 has vertices (0, 0), (4, 0), (3, 1) and (0, 2).</p>
+<details><summary>Try: does (1, 2) satisfy x + y ≤ 4 and y ≥ 1?</summary><p>Yes</p></details>
+</section>
+<section id="s3">
+<h2>4.3 Maximum and minimum values</h2>
+<p>If an <b>objective function</b> z = ax + by has a maximum or minimum on the feasible region, it occurs at a vertex. A bounded region that includes its boundary has both.</p>
+<p><b>Worked example:</b> z = 3x + 5y on the region in 4.2 gives 0, 12, 14 and 10 at the vertices. The maximum is 14 at (3, 1).</p>
+<details><summary>Try: maximise 2x + y with x + y ≤ 5, x ≤ 3, x, y ≥ 0</summary><p>8 at (3, 2)</p></details>
+<details><summary>Try: minimise x + 2y with x + y ≥ 4, x, y ≥ 0</summary><p>4 at (4, 0)</p></details>
+</section>
+<section id="s4">
+<h2>4.4 Applications</h2>
+<p>Steps: choose variables, write the objective function and the constraints, graph the region, then test the vertices.</p>
+<p><b>Worked example:</b> a workshop makes x chairs and y tables. x + 2y ≤ 20 (wood), 3x + 2y ≤ 36 (labour), x, y ≥ 0. Profit P = 30x + 40y.<br>Vertices: (0, 0), (12, 0), (8, 6), (0, 10).<br>The maximum profit is 480, from 8 chairs and 6 tables.</p>
+</section>
+<section id="s5">
+<h2>4.5 Solving with a spreadsheet</h2>
+<p>In Excel, the <b>Solver</b> add-in can solve the chair and table problem:</p>
+<ol><li>Use B1 for x and B2 for y.</li><li>In B3, type =30*B1+40*B2.</li><li>In B4, type =B1+2*B2. In B5, type =3*B1+2*B2.</li><li>Open Data, then Solver. Set B3 to Max by changing B1:B2.</li><li>Add B4 &lt;= 20 and B5 &lt;= 36, and make variables non-negative.</li><li>Choose Simplex LP and click Solve.</li></ol>
+<details><summary>Try: what answer should Solver give?</summary><p>x = 8, y = 6, profit 480</p></details>
+</section>
+<section id="review">
+<h2>Review questions</h2>
+<details><summary>1. Slope of x + y = 27</summary><p>−1</p></details>
+<details><summary>2. Where do x + y = 5 and x − y = 1 meet?</summary><p>(3, 2)</p></details>
+<details><summary>3. Maximum of x + y on the triangle (0, 0), (6, 0), (0, 4)</summary><p>6</p></details>
+<details><summary>4. Is the boundary of y &gt; 2x solid or dashed?</summary><p>Dashed</p></details>
+</section>
+<section class="downloads">
+  <h2>Downloads</h2>
+  <p><a href="grade12-unit4-notes.pdf" download>Download short notes (PDF)</a></p>
+  <p><a href="grade12-unit4-practice.pdf" download>Practice questions (PDF)</a></p>
+</section>
+</main>
+</body>
+</html>

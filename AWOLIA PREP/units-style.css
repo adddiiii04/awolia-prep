@@ -1,0 +1,58 @@
+:root{--bg:#f7f9fa;--card:#fff;--ink:#ffffff;--head:#3d5a6c;--teal:#3f6f78;--line:#d5dee3}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#141b1f;--card:#1d272d;--ink:#dde6ea;--head:#a9cbd6;--teal:#35636c;--line:#34444d}}
+body
+       {margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Times New Roman",Times,serif}
+main
+        {max-width:720px;margin:auto;padding:16px}
+main > nav a{display:block;color:var(--head);padding:4px 0}
+main > section:not(#quiz-section){background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 18px 14px;margin:18px 0}
+h3{color:var(--head);font-size:1.1rem}
+h2{color:var(--head);font-size:1.35rem}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;color:var(--head);font-weight:bold}
+header{background:var(--teal);color:#fff;text-align:center;padding:28px 16px}
+header h1{margin:0;font-size:1.9rem;line-height:1.25}
+header a{color:#fff}
+
+.downloads{text-align:center}
+.downloads a{display:inline-block;min-width:260px;background:var(--teal);color:#fff;text-decoration:none;font-weight:bold;padding:10px 22px;border-radius:8px}
+.downloads a:hover{filter:brightness(1.15)}
+
+.links a{text-decoration:none}
+.links a:hover{color:var(--teal);text-decoration:underline}
+
+.main-header{background-color:#172B4D;border-bottom:4px solid #F2B84B;padding:0 8%}
+.navbar{min-height:75px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.logo{font-size:35px;font-weight:900;color:#FFFFFF;text-decoration:none}
+.logo span{color:#F2B84B}
+.nav-links{display:flex;list-style:none;gap:35px;margin:0;padding:0}
+.nav-links a{text-decoration:none;color:#FFFFFF;font-size:18px;font-weight:500;transition:0.3s}
+.nav-links a:hover{color:#F2B84B}
+.login-btn{background-color:#F2B84B;color:#172B4D;padding:11px 25px;border-radius:6px;text-decoration:none;font-weight:600;transition:0.3s}
+.login-btn:hover{background-color:#FFFFFF}
+
+/* Quiz compatibility with Bootstrap + light/dark theme */
+#quiz-section{background:transparent;border:0;padding:0;margin:18px 0}
+#quiz-section .card{background:var(--card);color:var(--ink);border-color:var(--line)}
+#quiz-section .card-header{background:var(--card)!important;color:var(--head);border-bottom-color:var(--line)}
+#quiz-section .option-btn{color:var(--ink);border-color:var(--line)}
+#quiz-section .option-btn:hover:not(:disabled){background-color:var(--teal);border-color:var(--teal);color:#fff}
+.us{
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+}
+.us a{
+  display: flex;
+  gap: 40px;
+
+  background-color:#F2B84B;
+  color:#172B4D;
+  padding:11px 25px;
+  border-radius:6px;
+  text-decoration:none;
+  font-weight:600;
+  transition:0.3s
+
+}
+

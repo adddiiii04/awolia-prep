@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 11 Unit 4: Determinants and Their Properties | Awolia Prep</title>
+<link rel="stylesheet" href="units-style.css">
+</head>
+<body>
+
+      <header class="main-header">
+
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                Awolia<span>Prep.</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="mathematics.html">Mathematics</a></li>
+            </ul>
+
+            <a href="#" class="login-btn">Login</a>
+
+        </nav>
+
+    </header>
+
+
+
+<main>
+<nav>
+  <div class="links">
+  <a href="#s1">4.1 Determinants of order 2</a>
+  <a href="#s2">4.2 Minors and cofactors</a>
+  <a href="#s3">4.3 Determinants of order 3</a>
+  <a href="#s4">4.4 Properties of determinants</a>
+  <a href="#s5">4.5 Inverse of a square matrix</a>
+  <a href="#s6">4.6 Cramer's rule</a>
+  <a href="#s7">4.7 Applications</a>
+  <a href="#review">Review questions</a>
+  </div>
+</nav>
+<section id="s1">
+<h2>4.1 Determinants of order 2</h2>
+<div class="p">A <b>determinant</b> is a number found from a square matrix. For order 2, |A| = <table class="m d"><tr><td>a</td><td>b</td></tr><tr><td>c</td><td>d</td></tr></table> = ad − bc.</div>
+<div class="p"><b>Worked example:</b> <table class="m d"><tr><td>3</td><td>2</td></tr><tr><td>1</td><td>4</td></tr></table> = 12 − 2 = 10</div>
+<details><summary>Try: find <table class="m d"><tr><td>5</td><td>3</td></tr><tr><td>2</td><td>2</td></tr></table></summary><div class="p">4</div></details>
+<details><summary>Try: find k if <table class="m d"><tr><td>k</td><td>2</td></tr><tr><td>3</td><td>6</td></tr></table> = 0</summary><div class="p">6k − 6 = 0, so k = 1</div></details>
+</section>
+<section id="s2">
+<h2>4.2 Minors and cofactors</h2>
+<div class="p">The <b>minor</b> M<sub>ij</sub> is the determinant left after deleting row i and column j. The <b>cofactor</b> is C<sub>ij</sub> = (−1)<sup>i+j</sup> M<sub>ij</sub>.</div>
+<div class="p"><b>Worked example:</b> for A = <table class="m"><tr><td>1</td><td>2</td><td>3</td></tr><tr><td>0</td><td>4</td><td>5</td></tr><tr><td>1</td><td>0</td><td>6</td></tr></table>, M<sub>12</sub> = <table class="m d"><tr><td>0</td><td>5</td></tr><tr><td>1</td><td>6</td></tr></table> = −5, so C<sub>12</sub> = 5.</div>
+<details><summary>Try: find C<sub>23</sub> for A</summary><div class="p">M<sub>23</sub> = −2, so C<sub>23</sub> = 2</div></details>
+</section>
+<section id="s3">
+<h2>4.3 Determinants of order 3</h2>
+<div class="p">Expand along any row or column: multiply each entry by its cofactor and add. Choose one with many zeros.</div>
+<div class="p"><b>Worked example:</b> for the matrix A in 4.2, along row 1:<br>|A| = 1(24) + 2(5) + 3(−4) = 22</div>
+<details><summary>Try: find <table class="m d"><tr><td>2</td><td>0</td><td>0</td></tr><tr><td>0</td><td>3</td><td>0</td></tr><tr><td>0</td><td>0</td><td>4</td></tr></table></summary><div class="p">24</div></details>
+</section>
+<section id="s4">
+<h2>4.4 Properties of determinants</h2>
+<ul><li>|A<sup>t</sup>| = |A|.</li><li>Swapping two rows changes the sign.</li><li>A zero row, or two equal or proportional rows, gives 0.</li><li>Multiplying one row by k multiplies |A| by k, so |kA| = k<sup>n</sup>|A|.</li><li>Adding a multiple of one row to another changes nothing.</li><li>|AB| = |A| |B|.</li><li>For a triangular matrix, multiply the diagonal entries.</li></ul>
+<div class="p">These also apply to columns.</div>
+<details><summary>Try: A is 3 × 3 and |A| = 5. Find |2A|</summary><div class="p">8 × 5 = 40</div></details>
+</section>
+<section id="s5">
+<h2>4.5 Inverse of a square matrix</h2>
+<div class="p">A has an inverse only if |A| ≠ 0. Then A<sup>−1</sup> = adj A / |A|, where <b>adj A</b> is the transpose of the cofactor matrix.</div>
+<div class="p"><b>Worked example:</b> A = <table class="m"><tr><td>2</td><td>1</td></tr><tr><td>5</td><td>3</td></tr></table> has |A| = 1 and A<sup>−1</sup> = <table class="m"><tr><td>3</td><td>-1</td></tr><tr><td>-5</td><td>2</td></tr></table></div>
+<details><summary>Try: inverse of <table class="m"><tr><td>3</td><td>1</td></tr><tr><td>2</td><td>1</td></tr></table></summary><div class="p"><table class="m"><tr><td>1</td><td>-1</td></tr><tr><td>-2</td><td>3</td></tr></table></div></details>
+</section>
+<section id="s6">
+<h2>4.6 Cramer's rule</h2>
+<div class="p">If D ≠ 0 is the determinant of the coefficients, then x = D<sub>x</sub>/D and y = D<sub>y</sub>/D. Get D<sub>x</sub> by replacing the x column with the constants, and D<sub>y</sub> the same way.</div>
+<div class="p"><b>Worked example:</b> 2x + y = 7 and x − y = 2<br>D = −3, D<sub>x</sub> = <table class="m d"><tr><td>7</td><td>1</td></tr><tr><td>2</td><td>-1</td></tr></table> = −9, D<sub>y</sub> = <table class="m d"><tr><td>2</td><td>7</td></tr><tr><td>1</td><td>2</td></tr></table> = −3<br>So x = 3 and y = 1.</div>
+<details><summary>Try: solve x + y = 5, x − y = 1</summary><div class="p">x = 3, y = 2</div></details>
+</section>
+<section id="s7">
+<h2>4.7 Applications</h2>
+<div class="p">The area of a triangle is half the absolute value of the determinant with rows (x, y, 1) for its three vertices.</div>
+<div class="p"><b>Worked example:</b> for (0, 0), (4, 0), (0, 3):<br>½ × |<table class="m d"><tr><td>0</td><td>0</td><td>1</td></tr><tr><td>4</td><td>0</td><td>1</td></tr><tr><td>0</td><td>3</td><td>1</td></tr></table>| = 6</div>
+<details><summary>Try: area with vertices (1, 1), (5, 1), (1, 4)</summary><div class="p">6</div></details>
+</section>
+<section id="review">
+<h2>Review questions</h2>
+<details><summary>1. Find <table class="m d"><tr><td>2</td><td>0</td><td>0</td></tr><tr><td>7</td><td>3</td><td>0</td></tr><tr><td>1</td><td>4</td><td>5</td></tr></table></summary><div class="p">30</div></details>
+<details><summary>2. What is a determinant with two equal rows?</summary><div class="p">0</div></details>
+<details><summary>3. If |A| = 2 and |B| = −3, find |AB|</summary><div class="p">−6</div></details>
+<details><summary>4. Does <table class="m"><tr><td>6</td><td>3</td></tr><tr><td>4</td><td>2</td></tr></table> have an inverse?</summary><div class="p">No, because its determinant is 0.</div></details>
+</section>
+<section class="downloads">
+  <h2>Downloads</h2>
+  <p><a href="grade11-unit4-notes.pdf" download>Download short notes (PDF)</a></p>
+  <p><a href="grade11-unit4-practice.pdf" download>Practice questions (PDF)</a></p>
+</section>
+</main>
+</body>
+</html>

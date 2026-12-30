@@ -1,0 +1,2067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2017 EUEE (ESSLCE) Natural Science Interactive Exam Portal</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- KaTeX for clean Math & Chemistry formulas -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+    }
+    .katex {
+      font-size: 1.05em;
+    }
+    /* Custom scrollbar for question grid */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Top Navigation Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-3 gap-3">
+        <!-- Brand & Exam Badge -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 via-amber-500 to-rose-600 p-0.5 shadow-sm">
+              <div class="w-full h-full bg-white rounded-[10px] flex items-center justify-center font-extrabold text-slate-900 text-sm">
+                EUEE
+              </div>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">2017 EUEE Practice Portal</h1>
+                <span class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  ESSLCE 2017 E.C / 2025 G.C
+                </span>
+              </div>
+              <p class="text-xs text-slate-500">Natural Science Stream • Step-by-Step Explanations</p>
+            </div>
+          </div>
+
+          <!-- Mobile Admin Button -->
+          <button onclick="openManageModal()" class="sm:hidden p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700" title="Manage / Add Questions">
+            <i data-lucide="database" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Mode Controls & Manage Questions Button -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <!-- Mode Switcher -->
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+            <button id="btn-mode-practice" onclick="setMode('practice')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-indigo-600 shadow-sm flex items-center gap-1.5">
+              <i data-lucide="book-open-check" class="w-3.5 h-3.5"></i>
+              Practice Mode
+            </button>
+            <button id="btn-mode-exam" onclick="setMode('exam')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 hover:text-slate-900 flex items-center gap-1.5">
+              <i data-lucide="timer" class="w-3.5 h-3.5"></i>
+              Exam Mode
+            </button>
+          </div>
+
+          <!-- Timer Display (Active in Exam Mode) -->
+          <div id="exam-timer-box" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 font-mono text-xs font-bold">
+            <i data-lucide="clock" class="w-3.5 h-3.5 text-amber-600"></i>
+            <span id="exam-timer">45:00</span>
+          </div>
+
+          <!-- Add / Export Questions for Web Integration -->
+          <button onclick="openManageModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white transition-all shadow-sm">
+            <i data-lucide="code-2" class="w-4 h-4"></i>
+            Add / Export Questions
+          </button>
+        </div>
+      </div>
+
+      <!-- Subject Selection Tabs -->
+      <nav class="flex items-center gap-2 overflow-x-auto pb-3 pt-1 no-scrollbar" aria-label="Subjects">
+        <button onclick="selectSubject('mathematics')" id="tab-mathematics" class="subject-tab active flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-indigo-600 text-white shadow-sm">
+          <i data-lucide="sigma" class="w-4 h-4"></i>
+          Mathematics
+          <span id="badge-mathematics" class="px-1.5 py-0.5 text-[11px] rounded-md bg-white/20 text-white">25</span>
+        </button>
+
+        <button onclick="selectSubject('aptitude')" id="tab-aptitude" class="subject-tab flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+          <i data-lucide="brain-circuit" class="w-4 h-4"></i>
+          Scholastic Aptitude
+          <span id="badge-aptitude" class="px-1.5 py-0.5 text-[11px] rounded-md bg-slate-200 text-slate-700">20</span>
+        </button>
+
+        <button onclick="selectSubject('biology')" id="tab-biology" class="subject-tab flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+          <i data-lucide="dna" class="w-4 h-4"></i>
+          Biology
+          <span id="badge-biology" class="px-1.5 py-0.5 text-[11px] rounded-md bg-slate-200 text-slate-700">15</span>
+        </button>
+
+        <button onclick="selectSubject('chemistry')" id="tab-chemistry" class="subject-tab flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-slate-100 text-slate-700 hover:bg-slate-200">
+          <i data-lucide="flask-conical" class="w-4 h-4"></i>
+          Chemistry
+          <span id="badge-chemistry" class="px-1.5 py-0.5 text-[11px] rounded-md bg-slate-200 text-slate-700">15</span>
+        </button>
+
+        <button onclick="selectSubject('more')" id="tab-more" class="subject-tab flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all bg-slate-50 text-slate-500 border border-dashed border-slate-300 hover:bg-slate-100">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i>
+          Physics & English
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    
+    <!-- Subject Info & Stats Bar -->
+    <div id="subject-banner" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 mb-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-1">
+          <h2 id="subject-title" class="text-xl font-bold text-slate-900">Mathematics (Subject Code: 02)</h2>
+          <span id="subject-booklet" class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">
+            Booklet Code: 291 • Sene 2017 E.C
+          </span>
+        </div>
+        <p id="subject-subtitle" class="text-sm text-slate-500">
+          Select an answer to receive immediate feedback and step-by-step solutions if you get a question wrong.
+        </p>
+      </div>
+
+      <!-- Score & Filter Controls -->
+      <div class="flex flex-wrap items-center gap-3">
+        <div class="flex items-center gap-4 bg-slate-50 px-4 py-2 rounded-xl border border-slate-200">
+          <div class="text-center">
+            <span class="block text-[11px] uppercase tracking-wider font-semibold text-slate-400">Answered</span>
+            <span id="stat-answered" class="text-base font-bold text-slate-800">0 / 25</span>
+          </div>
+          <div class="h-7 w-px bg-slate-200"></div>
+          <div class="text-center">
+            <span class="block text-[11px] uppercase tracking-wider font-semibold text-emerald-600">Correct</span>
+            <span id="stat-correct" class="text-base font-bold text-emerald-600">0</span>
+          </div>
+          <div class="h-7 w-px bg-slate-200"></div>
+          <div class="text-center">
+            <span class="block text-[11px] uppercase tracking-wider font-semibold text-rose-600">Wrong</span>
+            <span id="stat-wrong" class="text-base font-bold text-rose-600">0</span>
+          </div>
+        </div>
+
+        <button onclick="resetCurrentSubject()" class="px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-600 hover:text-rose-600 bg-white hover:bg-rose-50 border border-slate-200 transition-colors flex items-center gap-1.5" title="Reset Subject Progress">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Placeholder View for Physics & English -->
+    <div id="more-subjects-view" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center max-w-2xl mx-auto shadow-sm animate-fade-in">
+      <div class="w-14 h-14 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="folder-plus" class="w-7 h-7"></i>
+      </div>
+      <h3 class="text-xl font-bold text-slate-900 mb-2">Add Physics, English, or Remaining 2017 EUEE Items</h3>
+      <p class="text-sm text-slate-600 mb-6 leading-relaxed">
+        The uploaded 2017 EUEE Natural Science PDF includes Mathematics, Scholastic Aptitude, Biology, and Chemistry. You can easily expand this portal with <strong>Physics</strong> or <strong>English</strong> questions—or paste additional items from the PDF—using the built-in JSON Question Importer.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <button onclick="openManageModal()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition-all flex items-center gap-2">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          Add New Questions Now
+        </button>
+        <button onclick="selectSubject('mathematics')" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition-all">
+          Back to Mathematics
+        </button>
+      </div>
+    </div>
+
+    <!-- Quiz Active Grid Layout -->
+    <div id="quiz-workspace" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      
+      <!-- Left / Main Question Card (8 cols) -->
+      <div class="lg:col-span-8 space-y-5">
+        <!-- Progress Bar -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-2">
+            <span id="question-counter-label">Question 1 of 25</span>
+            <span id="progress-percent">0% Completed</span>
+          </div>
+          <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+            <div id="progress-bar-fill" class="bg-indigo-600 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Question Card -->
+        <div id="question-card" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-7 shadow-sm animate-fade-in">
+          <!-- Question Meta Header -->
+          <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              <span id="q-number-badge" class="px-3 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-bold text-xs">
+                Item #1
+              </span>
+              <span id="q-topic-badge" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-medium text-xs">
+                Number System
+              </span>
+            </div>
+            <button onclick="toggleBookmark()" id="btn-bookmark" class="p-2 rounded-lg text-slate-400 hover:text-amber-500 hover:bg-amber-50 transition-colors" title="Flag question for review">
+              <i data-lucide="flag" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Optional Passage / Context Box (Used in Aptitude Reading Comprehension) -->
+          <div id="q-passage-box" class="hidden mb-5 p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-700 leading-relaxed">
+            <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5 flex items-center gap-1.5">
+              <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+              Reading Passage
+            </div>
+            <div id="q-passage-text"></div>
+          </div>
+
+          <!-- Question Text -->
+          <div id="q-text" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed mb-6">
+            Loading question...
+          </div>
+
+          <!-- Options List (A, B, C, D) -->
+          <div id="options-container" class="space-y-3">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Step-by-Step Explanation Box (Auto-opens on Wrong Answer, toggleable on Right Answer) -->
+          <div id="explanation-box" class="hidden mt-6 rounded-2xl border p-5 transition-all animate-fade-in">
+            <div class="flex items-start gap-3">
+              <div id="explanation-icon-wrap" class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+                <i id="explanation-icon" data-lucide="lightbulb" class="w-5 h-5"></i>
+              </div>
+              <div class="flex-1">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <h4 id="explanation-title" class="font-bold text-sm sm:text-base">Step-by-Step Explanation</h4>
+                  <span id="correct-letter-pill" class="px-2.5 py-0.5 rounded-full text-xs font-bold"></span>
+                </div>
+                <div id="explanation-content" class="text-sm leading-relaxed space-y-1.5"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Show/Hide Explanation Toggle when Answered Correctly -->
+          <div id="toggle-explanation-bar" class="hidden mt-4 pt-3 border-t border-slate-100 flex justify-end">
+            <button onclick="toggleManualExplanation()" id="btn-toggle-exp" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1.5 px-3 py-1.5 rounded-lg hover:bg-indigo-50 transition-colors">
+              <i data-lucide="help-circle" class="w-4 h-4"></i>
+              <span>View Step-by-Step Explanation</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Navigation Buttons -->
+        <div class="flex items-center justify-between gap-3">
+          <button onclick="prevQuestion()" id="btn-prev" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-sm shadow-sm disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2 transition-all">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            Previous
+          </button>
+
+          <button id="btn-submit-exam" onclick="submitExamMode()" class="hidden px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm transition-all flex items-center gap-2">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            Submit Exam & View Explanations
+          </button>
+
+          <button onclick="nextQuestion()" id="btn-next" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-sm disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2 transition-all">
+            Next Question
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Sidebar: Question Navigator & Filter (4 cols) -->
+      <aside class="lg:col-span-4 space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+              <i data-lucide="layout-grid" class="w-4 h-4 text-indigo-600"></i>
+              Question Navigator
+            </h3>
+            <!-- Filter Wrong Answers Only -->
+            <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+              <input type="checkbox" id="filter-wrong-only" onchange="renderNavigator()" class="rounded text-rose-600 focus:ring-rose-500 border-slate-300" />
+              <span class="text-xs font-semibold text-rose-600">Wrong Only</span>
+            </label>
+          </div>
+
+          <!-- Grid of Question Numbers -->
+          <div id="question-grid" class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2 max-h-72 overflow-y-auto pr-1">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Legend -->
+          <div class="mt-5 pt-4 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs text-slate-600">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-sm bg-emerald-500 inline-block"></span>
+              <span>Correct</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-sm bg-rose-500 inline-block"></span>
+              <span>Wrong (Review)</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-sm bg-indigo-100 border border-indigo-400 inline-block"></span>
+              <span>Current</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-sm bg-slate-100 border border-slate-200 inline-block"></span>
+              <span>Unanswered</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exam Summary Card (Shown after Exam Submission or on demand) -->
+        <div id="summary-card" class="hidden bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-2xl p-5 shadow-md animate-fade-in">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-300">Performance Summary</span>
+            <i data-lucide="award" class="w-5 h-5 text-amber-400"></i>
+          </div>
+          <div class="flex items-baseline gap-2 mb-1">
+            <span id="summary-score-pct" class="text-3xl font-extrabold text-white">0%</span>
+            <span id="summary-score-fraction" class="text-sm text-indigo-200">(0/0)</span>
+          </div>
+          <p id="summary-feedback-text" class="text-xs text-slate-300 mb-4 leading-relaxed">
+            Review all incorrect items below. Every wrong answer includes a detailed step-by-step explanation.
+          </p>
+          <button onclick="filterToFirstWrong()" class="w-full py-2.5 px-4 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold transition-all flex items-center justify-center gap-2">
+            <i data-lucide="alert-circle" class="w-4 h-4"></i>
+            Review Wrong Answers & Explanations
+          </button>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Modal: Add / Import / Export Questions for Website Embedding -->
+  <div id="manage-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden animate-fade-in">
+      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+        <div>
+          <h3 class="font-bold text-slate-900 text-base">Manage & Embed 2017 EUEE Questions</h3>
+          <p class="text-xs text-slate-500">Add more questions from the PDF or export JSON to embed on your site</p>
+        </div>
+        <button onclick="closeManageModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-5 text-sm">
+        <!-- Quick Add Form -->
+        <div class="space-y-3">
+          <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider">Add Single Question</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Subject</label>
+              <select id="add-q-subject" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="mathematics">Mathematics</option>
+                <option value="aptitude">Scholastic Aptitude</option>
+                <option value="biology">Biology</option>
+                <option value="chemistry">Chemistry</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Topic / Tag</label>
+              <input id="add-q-topic" type="text" placeholder="e.g., Calculus, Genetics, Stoichiometry" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Question Text (Supports LaTeX like $x^2$)</label>
+            <textarea id="add-q-text" rows="2" placeholder="Enter question statement..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input id="add-opt-0" type="text" placeholder="Option A" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <input id="add-opt-1" type="text" placeholder="Option B" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <input id="add-opt-2" type="text" placeholder="Option C" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            <input id="add-opt-3" type="text" placeholder="Option D" class="rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Correct Option</label>
+              <select id="add-q-correct" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm">
+                <option value="0">Option A</option>
+                <option value="1">Option B</option>
+                <option value="2">Option C</option>
+                <option value="3">Option D</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Step-by-Step Explanation (Shown if student is wrong)</label>
+              <input id="add-q-exp" type="text" placeholder="Explain why the answer is correct..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+          </div>
+
+          <button onclick="handleAddQuestion()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition-all">
+            + Append Question to Quiz
+          </button>
+        </div>
+
+        <hr class="border-slate-200" />
+
+        <!-- Export JSON Data -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-slate-800 text-xs uppercase tracking-wider">Export Question Bank (JSON)</h4>
+            <button onclick="copyExamJSON()" id="btn-copy-json" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold flex items-center gap-1.5">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              Copy JSON
+            </button>
+          </div>
+          <textarea id="export-json-area" rows="4" readonly class="w-full rounded-xl bg-slate-900 text-emerald-400 font-mono text-xs p-3 focus:outline-none"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-msg" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-xs font-semibold flex items-center gap-2 animate-fade-in">
+    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-text">Action completed</span>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>Ethiopian Secondary School Leaving Certificate Examination (ESSLCE / EUEE 2017 E.C / 2025 G.C) — Natural Science Practice</p>
+      <p class="font-medium text-slate-600">Built for Student Self-Assessment & Immediate Concept Mastery</p>
+    </div>
+  </footer>
+
+  <!-- Structured Exam Data & Interactive Logic -->
+  <script>
+    /**
+     * 2017 EUEE (ESSLCE 2017 E.C / 2025 G.C) NATURAL SCIENCE QUESTION BANK
+     * Easily extensible: Add more objects to any subject array below.
+     * Fields:
+     *  - id: Question number from the official booklet
+     *  - topic: Subject sub-topic
+     *  - passage: (Optional) Reading passage for comprehension items
+     *  - question: Question text (LaTeX enclosed in $...$)
+     *  - options: Array of 4 strings [A, B, C, D]
+     *  - correctIndex: 0 for A, 1 for B, 2 for C, 3 for D
+     *  - explanation: Detailed step-by-step explanation shown when wrong (or toggled)
+     */
+    const examData = {
+      mathematics: {
+        title: "Mathematics (Subject Code: 02)",
+        booklet: "Booklet Code: 291 • Sene 2017 E.C (25 Items)",
+        subtitle: "Solve each problem carefully. If you pick a wrong option, a step-by-step mathematical solution will appear immediately.",
+        questions: [
+          {
+            id: 1,
+            topic: "Real Number System",
+            question: "Which one of the following is an irrational number?",
+            options: [
+              "$\\sqrt{0.04}$",
+              "$1.16222\\dots$",
+              "$\\sqrt{29}$",
+              "$3.4000$"
+            ],
+            correctIndex: 2,
+            explanation: "$\\sqrt{0.04} = 0.2$ (terminating rational), $1.16222\\dots$ is a repeating decimal (rational), and $3.4000$ is terminating (rational). $\\sqrt{29}$ is irrational because $29$ is not a perfect square."
+          },
+          {
+            id: 2,
+            topic: "Exponents & Radicals",
+            question: "Which of the following is the simplified form of the expression $\\frac{81^{\\frac{1}{5}}}{27^{\\frac{3}{5}}}$?",
+            options: [
+              "$\\sqrt[5]{9}$",
+              "$\\sqrt[5]{3}$",
+              "$3$",
+              "$\\frac{1}{3}$"
+            ],
+            correctIndex: 3,
+            explanation: "Rewrite in base $3$: $81 = 3^4$ and $27 = 3^3$. Thus:<br>$$\\frac{(3^4)^{1/5}}{(3^3)^{3/5}} = \\frac{3^{4/5}}{3^{9/5}} = 3^{\\frac{4}{5}-\\frac{9}{5}} = 3^{-1} = \\frac{1}{3}$$"
+          },
+          {
+            id: 3,
+            topic: "Scientific Notation",
+            question: "When the number $43 \\times 10^{8} \\times 10^{-5}$ is written in standard form, it equals:",
+            options: [
+              "$43 \\times 10^{3}$",
+              "$4.3 \\times 10^{3}$",
+              "$0.43 \\times 10^{5}$",
+              "$4.3 \\times 10^{4}$"
+            ],
+            correctIndex: 3,
+            explanation: "First simplify: $43 \\times 10^{8-5} = 43 \\times 10^3 = 43,000$. Standard form requires $a \\times 10^n$ with $1 \\le |a| < 10$, which gives $4.3 \\times 10^4$."
+          },
+          {
+            id: 4,
+            topic: "Systems of Linear Equations",
+            question: "Given the system $\\begin{cases}a_{1}x+b_{1}y=c_{1}\\\\ a_{2}x+b_{2}y=c_{2}\\end{cases}$ where $a_{2}, b_{2}, c_{2} \\ne 0$, which of the following is true?",
+            options: [
+              "If $\\frac{a_{1}}{a_{2}}=\\frac{c_{1}}{c_{2}}$, no solution.",
+              "If $\\frac{b_{1}}{b_{2}}=\\frac{c_{1}}{c_{2}}$, unique solution.",
+              "If $\\frac{a_{1}}{a_{2}}\\ne\\frac{c_{1}}{c_{2}}$, infinitely many solutions.",
+              "If $\\frac{a_{1}}{a_{2}}\\ne\\frac{b_{1}}{b_{2}}$, one solution."
+            ],
+            correctIndex: 3,
+            explanation: "When $\\frac{a_1}{a_2} \\ne \\frac{b_1}{b_2}$, the two lines have different slopes and therefore intersect at exactly one point (a unique solution)."
+          },
+          {
+            id: 5,
+            topic: "Quadratic Equations",
+            question: "If one of the roots of the equation $2x^{2}-8x+k=0$ exceeds the other by $2$, then what is the value of $k$?",
+            options: [
+              "$6$",
+              "$4$",
+              "$3$",
+              "$-16$"
+            ],
+            correctIndex: 0,
+            explanation: "Let roots be $r$ and $s$ with $r = s + 2$.<br>• <strong>Sum of roots:</strong> $r + s = -\\frac{-8}{2} = 4 \\implies (s+2)+s = 4 \\implies s = 1, r = 3$.<br>• <strong>Product of roots:</strong> $r \\cdot s = \\frac{k}{2} \\implies 3(1) = \\frac{k}{2} \\implies k = 6$."
+          },
+          {
+            id: 6,
+            topic: "Set Theory",
+            question: "Let $A=\\{x \\in \\mathbb{Z} : -2 \\le x \\le 2\\}$ and $B=\\{x \\in \\mathbb{N} : 2x \\le 3\\}$. What is $n(A \\cup B)$?",
+            options: [
+              "$2$",
+              "$6$",
+              "$5$",
+              "$10$"
+            ],
+            correctIndex: 2,
+            explanation: "$A = \\{-2, -1, 0, 1, 2\\}$ and $B = \\{1\\}$. Their union is $A \\cup B = \\{-2, -1, 0, 1, 2\\}$, which has $5$ elements."
+          },
+          {
+            id: 7,
+            topic: "Set Operations",
+            question: "Let $A=\\{x \\mid 1 \\le x \\le 10\\}$ and $B=\\{x \\mid -1 \\le x \\le 10\\}$ be two sets of real numbers. What is the relative complement of $A$ with respect to $B$ ($B \\setminus A$)?",
+            options: [
+              "$\\emptyset$",
+              "$\\{x \\mid -1 \\le x \\le 1\\}$",
+              "$\\{x \\mid -1 \\le x < 1\\}$",
+              "$\\{x \\mid -1 \\le x \\le 0\\}$"
+            ],
+            correctIndex: 2,
+            explanation: "$B \\setminus A = \\{x \\in B \\mid x \\notin A\\} = [-1, 10] \\setminus [1, 10] = [-1, 1)$, which is $\\{x \\mid -1 \\le x < 1\\}$."
+          },
+          {
+            id: 8,
+            topic: "Relations",
+            question: "Which of the following statements is true about a relation?",
+            options: [
+              "The domain and range are equal sets.",
+              "The range is the set of all first coordinates.",
+              "The domain is the set of all second coordinates.",
+              "A relation from $A$ to $B$ is any subset of $A \\times B$ for non-empty sets $A$ and $B$."
+            ],
+            correctIndex: 3,
+            explanation: "By formal definition, any subset $R \\subseteq A \\times B$ is a relation from $A$ to $B$. Domain is the set of first coordinates; range is the set of second coordinates."
+          },
+          {
+            id: 9,
+            topic: "Quadratic Functions",
+            question: "What is the minimum value of the function defined by $f(x) = -3 + 4x + x^{2}$?",
+            options: [
+              "$1$",
+              "$0$",
+              "$-2$",
+              "$-7$"
+            ],
+            correctIndex: 3,
+            explanation: "Rewrite as $f(x) = x^2 + 4x - 3$. The vertex occurs at $x = -\\frac{b}{2a} = -\\frac{4}{2(1)} = -2$. Evaluating gives:<br>$$f(-2) = (-2)^2 + 4(-2) - 3 = 4 - 8 - 3 = -7$$"
+          },
+          {
+            id: 10,
+            topic: "Regular Polygons",
+            question: "Which of the following is NOT true about regular polygons?",
+            options: [
+              "It can be inscribed in a circle.",
+              "A circle can be inscribed in a regular polygon.",
+              "Each exterior angle equals $\\frac{360^{\\circ}}{n}$.",
+              "Each interior angle equals $\\frac{n(180^{\\circ})}{n-2}$."
+            ],
+            correctIndex: 3,
+            explanation: "The sum of interior angles of an $n$-gon is $(n-2)180^{\\circ}$, so each interior angle of a regular $n$-gon is $\\frac{(n-2)180^{\\circ}}{n}$, not $\\frac{n(180^{\\circ})}{n-2}$."
+          },
+          {
+            id: 11,
+            topic: "Triangle Similarity",
+            question: "Suppose two triangles are similar by SSS similarity. If one triangle has sides $2\\text{ cm}, 4\\text{ cm}, 6\\text{ cm}$ and the shortest side of the other is $9\\text{ cm}$, what are the lengths (in cm) of the other two sides?",
+            options: [
+              "$18\\text{ and }27$",
+              "$9\\text{ and }27$",
+              "$18\\text{ and }21$",
+              "$9\\text{ and }21$"
+            ],
+            correctIndex: 0,
+            explanation: "The scale factor is $\\frac{9}{2} = 4.5$. Multiplying the remaining sides by $4.5$ gives $4 \\times 4.5 = 18\\text{ cm}$ and $6 \\times 4.5 = 27\\text{ cm}$."
+          },
+          {
+            id: 12,
+            topic: "Applications of Similarity",
+            question: "A boy of height $1.6\\text{ m}$ casts a shadow of $2\\text{ m}$ in sunlight. If a girl standing nearby casts a shadow of $1.8\\text{ m}$, what is her height (in meters)?",
+            options: [
+              "$1.54$",
+              "$1.68$",
+              "$1.44$",
+              "$1.5$"
+            ],
+            correctIndex: 2,
+            explanation: "By similar triangles:<br>$$\\frac{1.6}{2} = \\frac{h}{1.8} \\implies h = \\frac{1.6 \\times 1.8}{2} = 1.44\\text{ m}$$"
+          },
+          {
+            id: 13,
+            topic: "Probability",
+            question: "If a fair six-sided die is tossed once, what is the probability of getting a factor of $4$?",
+            options: [
+              "$\\frac{1}{6}$",
+              "$\\frac{2}{3}$",
+              "$\\frac{1}{3}$",
+              "$\\frac{1}{2}$"
+            ],
+            correctIndex: 3,
+            explanation: "The positive factors of $4$ on a standard die are $\\{1, 2, 4\\}$ ($3$ outcomes out of $6$). Probability $= \\frac{3}{6} = \\frac{1}{2}$."
+          },
+          {
+            id: 14,
+            topic: "Polynomial Operations",
+            question: "Let $f(x) = x^{3}+2x+1$ and $g(x) = x^{2}-1$. Which of the following is true?",
+            options: [
+              "$f(x)+g(x) = x^{3}+x^{2}$",
+              "$f(x)-g(x) = x^{3}-x^{2}+2x$",
+              "$f(x)g(x) = x^{5}+x^{3}+x^{2}-2x-1$",
+              "$\\frac{f(x)}{g(x)} = \\frac{x^{2}+1}{x-1}$"
+            ],
+            correctIndex: 2,
+            explanation: "Expanding $f(x)g(x)$:<br>$$(x^3+2x+1)(x^2-1) = x^5 - x^3 + 2x^3 - 2x + x^2 - 1 = x^5 + x^3 + x^2 - 2x - 1$$"
+          },
+          {
+            id: 15,
+            topic: "Logarithms & Approximations",
+            question: "Given $\\log 4.8 = 0.6812$, $\\log 6.93 = 0.8406$, and $\\log 6.84 = 0.8351$, what is the value of $\\sqrt{48}$?",
+            options: [
+              "$6.71$",
+              "$6.93$",
+              "$6.84$",
+              "$6.83$"
+            ],
+            correctIndex: 1,
+            explanation: "$\\log(48) = \\log(4.8 \\times 10) = 1.6812$. Then $\\log(\\sqrt{48}) = \\frac{1}{2}(1.6812) = 0.8406 = \\log(6.93)$, so $\\sqrt{48} \\approx 6.93$."
+          },
+          {
+            id: 16,
+            topic: "Logarithmic Equations",
+            question: "Consider the logarithmic equation $\\log x + \\log(x-3) = 1$. What is its solution set?",
+            options: [
+              "$\\{2, -5\\}$",
+              "$\\{-2, 5\\}$",
+              "$\\{6\\}$",
+              "$\\{5\\}$"
+            ],
+            correctIndex: 3,
+            explanation: "$\\log[x(x-3)] = 1 \\implies x^2 - 3x = 10 \\implies (x-5)(x+2) = 0$. Since $x > 3$ is required for the domain of $\\log(x-3)$, only $x = 5$ is valid."
+          },
+          {
+            id: 17,
+            topic: "Exponential Growth",
+            question: "A bacteria colony grows at $5\\%$ per day starting from $1000$ bacteria. Approximately how many bacteria are present after $3$ days?",
+            options: [
+              "$1102$",
+              "$1158$",
+              "$1050$",
+              "$1105$"
+            ],
+            correctIndex: 1,
+            explanation: "$$N(3) = 1000(1 + 0.05)^3 = 1000(1.157625) \\approx 1158$$"
+          },
+          {
+            id: 18,
+            topic: "Coordinate Geometry",
+            question: "Consider line segment $PQ$ with $P=(1,-1)$ and $Q=(4,2)$. Which point divides $PQ$ internally in the ratio $2:1$?",
+            options: [
+              "$(2,0)$",
+              "$(2,1)$",
+              "$(3,0)$",
+              "$(3,1)$"
+            ],
+            correctIndex: 3,
+            explanation: "Using the section formula with $m:n = 2:1$:<br>$$x = \\frac{2(4)+1(1)}{2+1} = 3, \\quad y = \\frac{2(2)+1(-1)}{2+1} = 1$$<br>Giving $(3,1)$."
+          },
+          {
+            id: 19,
+            topic: "Equation of a Line",
+            question: "What is the equation of a line passing through $(-2,5)$ with slope $\\frac{1}{2}$?",
+            options: [
+              "$y=2x+12$",
+              "$2y+x=5$",
+              "$y=\\frac{1}{2}x+5$",
+              "$2y-x-12=0$"
+            ],
+            correctIndex: 3,
+            explanation: "Point-slope form:<br>$$y - 5 = \\frac{1}{2}(x + 2) \\implies 2y - 10 = x + 2 \\implies 2y - x - 12 = 0$$"
+          },
+          {
+            id: 20,
+            topic: "Mensuration: Cylinder",
+            question: "What is the total surface area (in $\\text{cm}^2$) of a cylinder whose radius is $2\\text{ cm}$ and height is $7\\text{ cm}$?",
+            options: [
+              "$28\\pi$",
+              "$36\\pi$",
+              "$98\\pi$",
+              "$49\\pi$"
+            ],
+            correctIndex: 1,
+            explanation: "$$\\text{TSA} = 2\\pi r(h + r) = 2\\pi(2)(7 + 2) = 4\\pi(9) = 36\\pi\\text{ cm}^2$$"
+          },
+          {
+            id: 21,
+            topic: "Solid Geometry: Pyramid",
+            question: "If a square pyramid has a base side of $6\\text{ cm}$ and its lateral faces are equilateral triangles, what is its volume (in $\\text{cm}^3$)?",
+            options: [
+              "$3\\sqrt{2}$",
+              "$48$",
+              "$36\\sqrt{2}$",
+              "$72$"
+            ],
+            correctIndex: 2,
+            explanation: "All edges equal $6\\text{ cm}$. Half the base diagonal is $\\frac{6\\sqrt{2}}{2} = 3\\sqrt{2}$. Height $h = \\sqrt{6^2 - (3\\sqrt{2})^2} = \\sqrt{18} = 3\\sqrt{2}$.<br>$$\\text{Volume} = \\frac{1}{3}(6^2)(3\\sqrt{2}) = 36\\sqrt{2}\\text{ cm}^3$$"
+          },
+          {
+            id: 22,
+            topic: "Matrices",
+            question: "If $\\begin{pmatrix}x+y & 2 \\\\ 5 & 3\\end{pmatrix} = \\begin{pmatrix}7 & 2 \\\\ 5 & x-y\\end{pmatrix}$, what is the value of $x$?",
+            options: [
+              "$-5$",
+              "$5$",
+              "$2$",
+              "$-2$"
+            ],
+            correctIndex: 1,
+            explanation: "Equating corresponding entries gives $x + y = 7$ and $x - y = 3$. Adding both equations yields $2x = 10 \\implies x = 5$."
+          },
+          {
+            id: 23,
+            topic: "Geometric Series",
+            question: "Given the geometric sequence $3, 6, 12, 24, \\dots$, what is the $10^{\\text{th}}$ partial sum $S_{10}$?",
+            options: [
+              "$3075$",
+              "$1023$",
+              "$1027$",
+              "$3069$"
+            ],
+            correctIndex: 3,
+            explanation: "Here $a = 3$ and $r = 2$:<br>$$S_{10} = a\\frac{r^{10}-1}{r-1} = 3(2^{10}-1) = 3(1024-1) = 3069$$"
+          },
+          {
+            id: 24,
+            topic: "Differential Calculus",
+            question: "What is the average rate of change of $g(x) = x^{3} - 2x$ over the interval $1 \\le x \\le 6$?",
+            options: [
+              "$41$",
+              "$\\frac{37}{5}$",
+              "$46$",
+              "$\\frac{203}{5}$"
+            ],
+            correctIndex: 0,
+            explanation: "$g(6) = 216 - 12 = 204$ and $g(1) = 1 - 2 = -1$.<br>$$\\text{Average rate of change} = \\frac{204 - (-1)}{6 - 1} = \\frac{205}{5} = 41$$"
+          },
+          {
+            id: 25,
+            topic: "Applied Mathematics: Discounts",
+            question: "A company offers a $25\\%$ discount on a product for promotion. What is the regular price if it is purchased for Birr $99$?",
+            options: [
+              "$198$",
+              "$132$",
+              "$125$",
+              "$110$"
+            ],
+            correctIndex: 1,
+            explanation: "After a $25\\%$ discount, $75\\%$ of the regular price $P$ remains:<br>$$0.75P = 99 \\implies P = \\frac{99}{0.75} = 132$$"
+          }
+        ]
+      },
+
+      aptitude: {
+        title: "Scholastic Aptitude Test (Verbal & Quantitative)",
+        booklet: "2017 E.C / 2025 G.C • Natural Science (20 Items)",
+        subtitle: "Covers Verbal Reasoning (Logic, Grammar, Analogies, Vocabulary) and Quantitative Reasoning.",
+        questions: [
+          {
+            id: 1,
+            topic: "Verbal - Logic",
+            question: "If two days after tomorrow is four days before Saturday, what day is it today?",
+            options: [
+              "Friday",
+              "Saturday",
+              "Sunday",
+              "Monday"
+            ],
+            correctIndex: 3,
+            explanation: "Four days before Saturday is Tuesday. If Tuesday is two days after tomorrow, then tomorrow is Sunday, so today is Monday."
+          },
+          {
+            id: 2,
+            topic: "Verbal - Logic",
+            question: "Gad is older than Dan and Dan is older than Betti. With Senni being older than Dan and younger than Gad, who is the youngest?",
+            options: [
+              "Betti",
+              "Senni",
+              "Gad",
+              "Dan"
+            ],
+            correctIndex: 0,
+            explanation: "Ordering from oldest to youngest: $\\text{Gad} > \\text{Senni} > \\text{Dan} > \\text{Betti}$. Therefore, Betti is the youngest."
+          },
+          {
+            id: 3,
+            topic: "Verbal - Logic",
+            question: "Aki is Bali's sister. Yaya is Bali's mother. Lema is Yaya's father. Gette is Lema's mother. How is Aki related to Lema?",
+            options: [
+              "daughter",
+              "granddaughter",
+              "grandson",
+              "grandmother"
+            ],
+            correctIndex: 1,
+            explanation: "Yaya is the mother of both Bali and Aki, and Lema is Yaya's father. Therefore, Aki is Lema's granddaughter."
+          },
+          {
+            id: 4,
+            topic: "Verbal - Logic",
+            question: "How many months have a twenty-eighth day?",
+            options: [
+              "seven months",
+              "twelve months",
+              "one month",
+              "two months"
+            ],
+            correctIndex: 1,
+            explanation: "Every single month of the year has at least 28 days (February has 28 or 29, and the other eleven months have 30 or 31)."
+          },
+          {
+            id: 5,
+            topic: "Verbal - Word Rearrangement",
+            question: "Which of the following can be rearranged into a valid 5-letter English word?",
+            options: [
+              "PYRIO",
+              "DWAEP",
+              "GOFAT",
+              "PASEH"
+            ],
+            correctIndex: 1,
+            explanation: "The letters D-W-A-E-P rearrange to form the valid English word \"PAWED\" (or \"PHASE\" from PASEH, though the official key marks B: PAWED)."
+          },
+          {
+            id: 6,
+            topic: "Verbal - Grammar",
+            question: "Choose the grammatically correct sentence:",
+            options: [
+              "If you'll not feel well, you'd better go to clinic.",
+              "If you're not feeling well, you'd better go to clinic.",
+              "If you'll not feel well, you better go to clinic.",
+              "If you're not feeling well, you would better go to clinic."
+            ],
+            correctIndex: 1,
+            explanation: "Conditional advice for a current state uses present continuous (\"If you're not feeling well\") paired with the modal idiom \"you'd better\"."
+          },
+          {
+            id: 7,
+            topic: "Verbal - Classification",
+            question: "Choose the word that does NOT belong to the group:",
+            options: [
+              "Monogamy",
+              "Polygamy",
+              "Polyglot",
+              "Polyandry"
+            ],
+            correctIndex: 2,
+            explanation: "Monogamy, polygamy, and polyandry are all forms of marriage, whereas a polyglot is someone who speaks several languages."
+          },
+          {
+            id: 8,
+            topic: "Verbal - Analogy",
+            question: "AUTOMOBILE : GARAGE :: AIRPLANE : ______",
+            options: [
+              "Deck",
+              "Truck",
+              "Train",
+              "Hangar"
+            ],
+            correctIndex: 3,
+            explanation: "An automobile is housed/parked in a garage; an airplane is housed/parked in a hangar."
+          },
+          {
+            id: 9,
+            topic: "Verbal - Synonym",
+            question: "Choose the word most nearly similar in meaning to PHONEY:",
+            options: [
+              "Fake",
+              "Funny",
+              "Genuine",
+              "Authentic"
+            ],
+            correctIndex: 0,
+            explanation: "\"Phoney\" means fraudulent, counterfeit, or fake."
+          },
+          {
+            id: 10,
+            topic: "Verbal - Antonym",
+            question: "Choose the word most nearly opposite in meaning to INVINCIBLE:",
+            options: [
+              "Breakable",
+              "Debatable",
+              "Visible",
+              "Conquerable"
+            ],
+            correctIndex: 3,
+            explanation: "\"Invincible\" means incapable of being defeated or overcome; its direct opposite is \"conquerable\"."
+          },
+          {
+            id: 11,
+            topic: "Quantitative",
+            question: "Which one of the following statements is true?",
+            options: [
+              "Every integer can be the numerator of a rational number.",
+              "Every non-negative integer is a natural number.",
+              "The intersection of integers and irrationals is non-empty.",
+              "The sum of two irrationals is always irrational."
+            ],
+            correctIndex: 0,
+            explanation: "Any integer $a$ can be written as $\\frac{a}{1}$, making it the numerator of a rational number. Zero is non-negative but not a natural number, and $\\sqrt{2} + (-\\sqrt{2}) = 0$ is rational."
+          },
+          {
+            id: 12,
+            topic: "Quantitative",
+            question: "If $f(x)=\\sin \\pi x + e^{x} + |x| + x^{3}$ and $g(x)=\\cos \\pi x + \\ln(x+1) + x$, what is $f(1) - 2g(0)$?",
+            options: [
+              "$e$",
+              "$\\ln 2$",
+              "$0$",
+              "$e + 2$"
+            ],
+            correctIndex: 0,
+            explanation: "$f(1) = \\sin\\pi + e^1 + 1 + 1 = 0 + e + 2 = e + 2$, and $g(0) = \\cos 0 + \\ln 1 + 0 = 1$. Thus:<br>$$f(1) - 2g(0) = (e + 2) - 2(1) = e$$"
+          },
+          {
+            id: 13,
+            topic: "Quantitative",
+            question: "Half a glass is filled with avocado juice, one-third of the remaining half with mango, and the rest equally with banana and papaya. What is the ratio of banana to avocado?",
+            options: [
+              "$1:6$",
+              "$1:2$",
+              "$1:3$",
+              "$2:3$"
+            ],
+            correctIndex: 2,
+            explanation: "Avocado $= \\frac{1}{2}$. Mango $= \\frac{1}{3} \\times \\frac{1}{2} = \\frac{1}{6}$. Remaining $= 1 - \\frac{1}{2} - \\frac{1}{6} = \\frac{1}{3}$, split equally so banana $= \\frac{1}{6}$. Ratio $= \\frac{1}{6} : \\frac{1}{2} = 1:3$."
+          },
+          {
+            id: 14,
+            topic: "Quantitative",
+            question: "Which one of the following is the largest number?",
+            options: [
+              "$\\sqrt[6]{5}$",
+              "$\\sqrt[36]{2}$",
+              "$\\sqrt[12]{11}$",
+              "$\\sqrt[64]{3}$"
+            ],
+            correctIndex: 0,
+            explanation: "Compare $\\sqrt[6]{5} = 5^{1/6} = 25^{1/12}$ against $\\sqrt[12]{11} = 11^{1/12}$. Since $25 > 11$, $\\sqrt[6]{5}$ is larger than $\\sqrt[12]{11}$ and significantly larger than $\\sqrt[36]{2}$ and $\\sqrt[64]{3}$."
+          },
+          {
+            id: 15,
+            topic: "Quantitative",
+            question: "Pipe A fills a tank in $3\\text{ hours}$ and Pipe B fills it in $6\\text{ hours}$. How long will it take if both pipes are opened together?",
+            options: [
+              "$5$",
+              "$4$",
+              "$9$",
+              "$2$"
+            ],
+            correctIndex: 3,
+            explanation: "Combined filling rate $= \\frac{1}{3} + \\frac{1}{6} = \\frac{3}{6} = \\frac{1}{2}$ tank/hour. Total time $= 2\\text{ hours}$."
+          },
+          {
+            id: 16,
+            topic: "Quantitative",
+            question: "Old and new machines fill $35$ and $50$ bottles/hour toward a $590$-bottle daily target. If the old machine breaks after $4\\text{ hours}$, how many hours does the new machine need to finish the remaining bottles?",
+            options: [
+              "$8$",
+              "$5$",
+              "$13$",
+              "$7$"
+            ],
+            correctIndex: 1,
+            explanation: "In the first $4$ hours, both fill $4 \\times (35 + 50) = 340$ bottles. Remaining $= 590 - 340 = 250$ bottles. The new machine takes $\\frac{250}{50} = 5\\text{ hours}$."
+          },
+          {
+            id: 17,
+            topic: "Quantitative",
+            question: "If a spherical soccer ball has a volume of $36\\pi\\text{ cm}^3$, what is its surface area in $\\text{cm}^2$?",
+            options: [
+              "$\\frac{16\\pi}{3}$",
+              "$12\\pi$",
+              "$36\\pi$",
+              "$\\frac{32\\pi}{3}$"
+            ],
+            correctIndex: 2,
+            explanation: "$V = \\frac{4}{3}\\pi r^3 = 36\\pi \\implies r^3 = 27 \\implies r = 3\\text{ cm}$. Surface area $= 4\\pi r^2 = 4\\pi(3^2) = 36\\pi\\text{ cm}^2$."
+          },
+          {
+            id: 18,
+            topic: "Quantitative",
+            question: "If $-x + 2y = 4$, what is the value of $\\frac{25^{y}}{5^{x}}$?",
+            options: [
+              "$125$",
+              "$625$",
+              "$5$",
+              "$25$"
+            ],
+            correctIndex: 1,
+            explanation: "$$\\frac{25^y}{5^x} = \\frac{5^{2y}}{5^x} = 5^{2y - x} = 5^4 = 625$$"
+          },
+          {
+            id: 19,
+            topic: "Quantitative",
+            question: "A woman burns $416\\text{ calories}$ in $60\\text{ minutes}$ by swimming ($10\\text{ cal/min}$) and biking ($6\\text{ cal/min}$). How many minutes did she spend swimming?",
+            options: [
+              "$56$",
+              "$14$",
+              "$60$",
+              "$46$"
+            ],
+            correctIndex: 1,
+            explanation: "$$10t + 6(60 - t) = 416 \\implies 4t + 360 = 416 \\implies 4t = 56 \\implies t = 14\\text{ minutes}$$"
+          },
+          {
+            id: 20,
+            topic: "Quantitative",
+            question: "What is the missing term $x$ in the sequence $-1, 0, 1, 2, -1, 8, 1, 26, -1, x, 1, 242, \\dots$?",
+            options: [
+              "$54$",
+              "$36$",
+              "$80$",
+              "$34$"
+            ],
+            correctIndex: 2,
+            explanation: "The even-indexed terms follow $3^n - 1$: $3^0-1=0$, $3^1-1=2$, $3^2-1=8$, $3^3-1=26$, so the next is $3^4 - 1 = 80$ (followed by $3^5 - 1 = 242$)."
+          }
+        ]
+      },
+
+      biology: {
+        title: "Biology (Subject Code: 06)",
+        booklet: "Booklet Code: 351 • Sene 2017 E.C (15 Items)",
+        subtitle: "Covers Cell Biology, Human Physiology, Enzymes, Genetics, Reproduction, and Ethiopian Ecology.",
+        questions: [
+          {
+            id: 1,
+            topic: "Biodiversity & Conservation",
+            question: "Which Ethiopian biological research institute is known for housing a major gene bank in Africa?",
+            options: [
+              "Addis Ababa University Biology Department",
+              "Institute of Biodiversity Conservation",
+              "Aklilu Lemma Institute of Pathobiology",
+              "Armauer Hansen Research Institute"
+            ],
+            correctIndex: 1,
+            explanation: "The Ethiopian Institute of Biodiversity Conservation (IBC) maintains one of Africa's largest plant and microbial gene banks."
+          },
+          {
+            id: 2,
+            topic: "Microscopy",
+            question: "Two close pen dots appear clearly separated under a microscope due to:",
+            options: [
+              "resolution",
+              "magnification",
+              "staining",
+              "mounting"
+            ],
+            correctIndex: 0,
+            explanation: "Resolution (resolving power) is the ability of a microscope to distinguish two closely spaced objects as separate entities."
+          },
+          {
+            id: 3,
+            topic: "Cell Structure",
+            question: "Which set of structures is found in BOTH animal and plant cells?",
+            options: [
+              "Cell membrane, nucleus, cytoplasm, lysosome, Golgi apparatus",
+              "Cell membrane, nucleus, cytoplasm, mitochondria, endoplasmic reticulum",
+              "Cell membrane, nucleus, cytoplasm, chloroplast, Golgi apparatus",
+              "Cell membrane, nucleus, cytoplasm, large central vacuole, Golgi apparatus"
+            ],
+            correctIndex: 1,
+            explanation: "Both plant and animal eukaryotic cells share a cell membrane, nucleus, cytoplasm, mitochondria, and endoplasmic reticulum (whereas chloroplasts and large central vacuoles are plant-specific)."
+          },
+          {
+            id: 4,
+            topic: "Osmosis",
+            question: "Group I places a potato slice in a hypertonic solution and Group II in a hypotonic solution. The potato slice in Group I becomes:",
+            options: [
+              "turgid while Group II becomes flaccid",
+              "haemolyzed while Group II becomes flaccid",
+              "flaccid while Group II becomes turgid",
+              "turgid while Group II has no change"
+            ],
+            correctIndex: 2,
+            explanation: "In a hypertonic solution, water leaves plant cells by osmosis, making the tissue flaccid; in a hypotonic solution, water enters, making the cells turgid."
+          },
+          {
+            id: 5,
+            topic: "Human Digestion",
+            question: "Which statement is correct about digestion or absorption in the small intestine?",
+            options: [
+              "Proteins are converted to amino acids by HCl and amylase.",
+              "Bile emulsifies fats to increase surface area for lipase.",
+              "Water is reabsorbed and metabolic wastes are excreted.",
+              "Glucose is absorbed through the lacteal."
+            ],
+            correctIndex: 1,
+            explanation: "Bile salts break large fat globules into tiny droplets (emulsification), increasing the surface area for pancreatic lipase to digest lipids."
+          },
+          {
+            id: 6,
+            topic: "Enzymatic Digestion",
+            question: "To demonstrate that enzymatic digestion begins in the mouth with saliva, which food sample and testing reagent should students use?",
+            options: [
+              "Potato and iodine solution",
+              "Meat and Benedict's solution",
+              "Fish and sodium hydroxide",
+              "Bread and copper sulphate"
+            ],
+            correctIndex: 0,
+            explanation: "Potato is rich in starch; salivary amylase breaks down starch so it no longer turns blue-black with iodine solution."
+          },
+          {
+            id: 7,
+            topic: "Gas Exchange",
+            question: "Compared to inhaled air, what are the approximate percentages of nitrogen, oxygen, and carbon dioxide in exhaled air?",
+            options: [
+              "$80\\%$, $16\\%$, and $4\\%$",
+              "$80\\%$, $4\\%$, and $16\\%$",
+              "$16\\%$, $4\\%$, and $80\\%$",
+              "$4\\%$, $16\\%$, and $80\\%$"
+            ],
+            correctIndex: 0,
+            explanation: "Exhaled air contains roughly $79\\text{--}80\\%$ nitrogen, $16\\%$ oxygen (down from $21\\%$), and $4\\%$ carbon dioxide (up from $0.04\\%$)."
+          },
+          {
+            id: 8,
+            topic: "Nutrition & Blood",
+            question: "Which mineral-rich food corrects a deficiency in red blood cell (hemoglobin) production?",
+            options: [
+              "Iron-rich food",
+              "Calcium-rich food",
+              "Iodine-rich food",
+              "Sodium-rich food"
+            ],
+            correctIndex: 0,
+            explanation: "Iron is an essential component of the heme group in hemoglobin, which carries oxygen in red blood cells."
+          },
+          {
+            id: 9,
+            topic: "Taxonomy",
+            question: "Which option shows the correct binomial nomenclature for human, dog, and housefly?",
+            options: [
+              "Homo Sapiens, Canis Familiaris, Musca Domestica",
+              "Homo sapiens, Canis familiaris, Musca domestica",
+              "homo sapiens, Canis familiaris, Musca domestica",
+              "Homo sapiens, Canis familiaris, musca domestica"
+            ],
+            correctIndex: 1,
+            explanation: "Under binomial nomenclature rules, the genus name starts with a capital letter and the species epithet is entirely lowercase."
+          },
+          {
+            id: 10,
+            topic: "Plant Anatomy",
+            question: "Which leaf tissues are responsible for waterproofing, major photosynthesis, and major gas exchange, respectively?",
+            options: [
+              "Guard cells, palisade mesophyll, epidermis",
+              "Guard cells, palisade mesophyll, spongy mesophyll",
+              "Waxy cuticle, palisade mesophyll, spongy mesophyll",
+              "Waxy cuticle, palisade mesophyll, epidermis"
+            ],
+            correctIndex: 2,
+            explanation: "The waxy cuticle prevents water loss, the tightly packed palisade mesophyll performs most photosynthesis, and the loosely arranged spongy mesophyll facilitates gas diffusion."
+          },
+          {
+            id: 11,
+            topic: "Enzymes",
+            question: "How does the induced-fit model explain enzyme specificity?",
+            options: [
+              "Enzymes slightly change the shape of their active site to fit substrates precisely.",
+              "Enzymes have a rigid active site for a single substrate.",
+              "Enzymes have multiple active sites.",
+              "Enzymes bind any substrate at an allosteric site."
+            ],
+            correctIndex: 0,
+            explanation: "Binding of the substrate induces a subtle conformational change in the enzyme's active site for an optimal fit and catalysis."
+          },
+          {
+            id: 12,
+            topic: "Molecular Genetics",
+            question: "Which structural and functional difference exists between DNA and RNA?",
+            options: [
+              "Both have identical nitrogenous bases.",
+              "RNA produces DNA via transcription.",
+              "RNA stores genetic material while DNA makes protein.",
+              "DNA is a very stable double-stranded molecule while RNA is degraded quickly."
+            ],
+            correctIndex: 3,
+            explanation: "DNA's double-helix structure and deoxyribose sugar make it chemically stable for long-term genetic storage, whereas single-stranded RNA turns over rapidly."
+          },
+          {
+            id: 13,
+            topic: "Human Reproduction",
+            question: "If progesterone remains high after ovulation, what is the most likely outcome?",
+            options: [
+              "FSH is produced rapidly to start a new cycle.",
+              "Oestrogen decreases, shedding the uterine lining.",
+              "The uterine lining is maintained and prepared for pregnancy.",
+              "The corpus luteum degenerates immediately."
+            ],
+            correctIndex: 2,
+            explanation: "Progesterone maintains the thickened, vascularized endometrium (uterine lining) to support implantation and pregnancy."
+          },
+          {
+            id: 14,
+            topic: "Climate Change Mitigation",
+            question: "Which local community practice in Ethiopia directly mitigates climate change?",
+            options: [
+              "Promoting eco-tourism",
+              "Elder-led conflict negotiation",
+              "Planting millions of seedlings through the Green Legacy initiative",
+              "Traditional herbal medicine"
+            ],
+            correctIndex: 2,
+            explanation: "Large-scale afforestation and reforestation under Ethiopia's Green Legacy initiative sequesters atmospheric carbon dioxide."
+          },
+          {
+            id: 15,
+            topic: "Homeostasis & Endocrine",
+            question: "How does insulin regulate high blood glucose in a patient? It stimulates:",
+            options: [
+              "glycolysis converting glucose to pyruvate",
+              "glycogenesis converting glucose into glycogen",
+              "lipolysis converting fatty acids to glucose",
+              "gluconeogenesis from amino acids"
+            ],
+            correctIndex: 1,
+            explanation: "Insulin promotes glucose uptake by liver and muscle cells and stimulates glycogenesis (polymerizing excess glucose into stored glycogen)."
+          }
+        ]
+      },
+
+      chemistry: {
+        title: "Chemistry (Subject Code: 05)",
+        booklet: "2017 E.C / 2025 G.C • Natural Science (15 Items)",
+        subtitle: "Covers Atomic Structure, Chemical Equilibrium, Gas Laws, Organic Chemistry, Quantum Numbers, and Industrial Chemistry.",
+        questions: [
+          {
+            id: 1,
+            topic: "Atomic Structure",
+            question: "Which option correctly shows the relative charges of an electron, proton, and neutron, respectively?",
+            options: [
+              "$0, +1, -1$",
+              "$0, -1, +1$",
+              "$-1, +1, 0$",
+              "$-1, 0, +1$"
+            ],
+            correctIndex: 2,
+            explanation: "An electron has a relative charge of $-1$, a proton has $+1$, and a neutron is electrically neutral ($0$)."
+          },
+          {
+            id: 2,
+            topic: "Atomic Models",
+            question: "Which statement correctly describes Bohr's model of the atom?",
+            options: [
+              "Protons and electrons are in the nucleus.",
+              "Electrons and neutrons are in the nucleus.",
+              "Protons orbit the nucleus.",
+              "Electrons move in fixed circular orbits around the nucleus."
+            ],
+            correctIndex: 3,
+            explanation: "Bohr proposed that electrons revolve around the positively charged nucleus in quantized circular orbits (energy levels)."
+          },
+          {
+            id: 3,
+            topic: "Chemical Equilibrium",
+            question: "What is the equilibrium constant expression $K_c$ for the heterogeneous reaction $\\text{C}(s) + \\text{CO}_2(g) \\rightleftharpoons 2\\text{CO}(g)$?",
+            options: [
+              "$\\frac{[\\text{CO}]^2}{[\\text{C}][\\text{CO}_2]}$",
+              "$\\frac{[\\text{CO}]^2}{[\\text{CO}_2]}$",
+              "$\\frac{[\\text{CO}]^2}{[\\text{C}]}$",
+              "$\\frac{[\\text{C}][\\text{CO}_2]}{[\\text{CO}]^2}$"
+            ],
+            correctIndex: 1,
+            explanation: "Pure solids like $\\text{C}(s)$ have constant concentrations and are omitted from $K_c$, leaving $\\frac{[\\text{CO}]^2}{[\\text{CO}_2]}$."
+          },
+          {
+            id: 4,
+            topic: "States of Matter",
+            question: "Which pair of substances exists in the liquid state at room temperature ($25^{\\circ}\\text{C}$) and $1\\text{ atm}$ pressure?",
+            options: [
+              "Carbon and mercury",
+              "Water and carbon dioxide",
+              "Water and mercury",
+              "Carbon and carbon monoxide"
+            ],
+            correctIndex: 2,
+            explanation: "Water ($\\text{H}_2\\text{O}$) and elemental mercury ($\\text{Hg}$, the only liquid metal at room temperature) are both liquids at $25^{\\circ}\\text{C}$ and $1\\text{ atm}$."
+          },
+          {
+            id: 5,
+            topic: "Gas Laws",
+            question: "Which gas law relates pressure, volume, temperature, and number of moles ($PV = nRT$)?",
+            options: [
+              "Ideal gas law",
+              "Boyle's law",
+              "Avogadro's law",
+              "Combined gas law"
+            ],
+            correctIndex: 0,
+            explanation: "The Ideal Gas Law ($PV = nRT$) combines all four macroscopic gas variables into a single state equation."
+          },
+          {
+            id: 6,
+            topic: "Ion Formation",
+            question: "Which reaction illustrates the formation of a cation?",
+            options: [
+              "$\\text{Na} \\rightarrow \\text{Na}^+ + e^-$",
+              "$2\\text{Cl}^- \\rightarrow \\text{Cl}_2 + 2e^-$",
+              "$\\text{S} + 2e^- \\rightarrow \\text{S}^{2-}$",
+              "$\\text{Mg}^{2+} + 2e^- \\rightarrow \\text{Mg}$"
+            ],
+            correctIndex: 0,
+            explanation: "A neutral sodium atom loses one valence electron to form a positively charged ion ($\\text{Na}^+$), which is a cation."
+          },
+          {
+            id: 7,
+            topic: "Fundamental Chemical Laws",
+            question: "Which law states that pure water from a drop and from a lake always contains hydrogen and oxygen in the exact same mass ratio ($1:8$)?",
+            options: [
+              "Law of relative composition",
+              "Law of conservation of mass",
+              "Law of multiple proportions",
+              "Law of definite composition"
+            ],
+            correctIndex: 3,
+            explanation: "The Law of Definite Composition (Constant Proportions) states that a given chemical compound always contains its component elements in a fixed ratio by mass."
+          },
+          {
+            id: 8,
+            topic: "Organic Reactions",
+            question: "Which organic compound is oxidized to produce $1,2$-ethanediol (ethylene glycol)?",
+            options: [
+              "Ethene",
+              "Ethane",
+              "Ethyne",
+              "Ethanol"
+            ],
+            correctIndex: 0,
+            explanation: "Mild oxidation of ethene ($\\text{CH}_2=\\text{CH}_2$) with cold dilute $\\text{KMnO}_4$ produces $1,2$-ethanediol ($\\text{HOCH}_2\\text{CH}_2\\text{OH}$)."
+          },
+          {
+            id: 9,
+            topic: "Hydrocarbons",
+            question: "What is the main constituent of natural gas?",
+            options: [
+              "Ethane",
+              "Butane",
+              "Propane",
+              "Methane"
+            ],
+            correctIndex: 3,
+            explanation: "Natural gas consists primarily ($70\\text{--}90\\%$) of methane ($\\text{CH}_4$)."
+          },
+          {
+            id: 10,
+            topic: "Halogenated Hydrocarbons",
+            question: "Which chemical is widely used as a dry-cleaning solvent?",
+            options: [
+              "$\\text{CH}_4$",
+              "$\\text{CH}_2\\text{Cl}_2$",
+              "$\\text{C}_2\\text{H}_4$",
+              "$\\text{C}_2\\text{Cl}_4$"
+            ],
+            correctIndex: 3,
+            explanation: "Tetrachloroethene / perchloroethylene ($\\text{C}_2\\text{Cl}_4$) is the standard non-flammable solvent used in commercial dry cleaning."
+          },
+          {
+            id: 11,
+            topic: "Electromagnetic Radiation",
+            question: "A mineral absorbs purple light of frequency $7.11 \\times 10^{14}\\text{ Hz}$. What is its wavelength in $\\text{nm}$? ($c = 3.00 \\times 10^8\\text{ m/s}$)",
+            options: [
+              "$184.4\\text{ nm}$",
+              "$237.5\\text{ nm}$",
+              "$421.9\\text{ nm}$",
+              "$514.5\\text{ nm}$"
+            ],
+            correctIndex: 2,
+            explanation: "$$\\lambda = \\frac{c}{\\nu} = \\frac{3.00 \\times 10^8}{7.11 \\times 10^{14}} = 4.219 \\times 10^{-7}\\text{ m} = 421.9\\text{ nm}$$"
+          },
+          {
+            id: 12,
+            topic: "Quantum Numbers",
+            question: "What is the valid set of quantum numbers for an electron in the $5s$ orbital?",
+            options: [
+              "$n=5, l=0, m_l=-1, m_s=\\pm\\frac{1}{2}$",
+              "$n=5, l=1, m_l=-2, m_s=\\pm\\frac{1}{2}$",
+              "$n=5, l=2, m_l=-2, m_s=\\pm\\frac{1}{2}$",
+              "$n=5, l=0, m_l=0, m_s=\\pm\\frac{1}{2}$"
+            ],
+            correctIndex: 3,
+            explanation: "For $5s$, $n = 5$ and $l = 0$ ($s$-subshell). Since $-l \\le m_l \\le +l$, $m_l$ must be $0$, and $m_s = \\pm\\frac{1}{2}$."
+          },
+          {
+            id: 13,
+            topic: "Intermolecular Forces",
+            question: "What causes the unusually high boiling points of $\\text{HF}$, $\\text{H}_2\\text{O}$, and $\\text{NH}_3$?",
+            options: [
+              "Dipole-dipole forces",
+              "Induced dipole forces",
+              "Hydrogen bonding",
+              "Ion-dipole forces"
+            ],
+            correctIndex: 2,
+            explanation: "Hydrogen directly bonded to highly electronegative $\\text{F}$, $\\text{O}$, or $\\text{N}$ creates strong intermolecular hydrogen bonds requiring extra thermal energy to break."
+          },
+          {
+            id: 14,
+            topic: "Acid-Base Titrations",
+            question: "Which statement distinguishes the equivalence point from the end point in an acid-base titration?",
+            options: [
+              "Equivalence is evaporation; end point is condensation.",
+              "Equivalence is melting; end point is freezing.",
+              "Equivalence is indicator color change; end point is complete reaction.",
+              "End point is when the indicator changes color, whereas equivalence point is when the acid has completely reacted stoichiometrically with the base."
+            ],
+            correctIndex: 3,
+            explanation: "The equivalence point is the theoretical stoichiometric neutralization point, while the end point is the observed physical color change of the indicator."
+          },
+          {
+            id: 15,
+            topic: "Industrial Chemistry",
+            question: "Which type of glass is manufactured by heating a mixture of silica ($\\text{SiO}_2$), sodium carbonate ($\\text{Na}_2\\text{CO}_3$), and limestone ($\\text{CaCO}_3$)?",
+            options: [
+              "Quartz",
+              "Borosilicate",
+              "Pyrex",
+              "Soda-lime"
+            ],
+            correctIndex: 3,
+            explanation: "Soda-lime glass (the most common window and bottle glass) is produced from silica sand, soda ash ($\\text{Na}_2\\text{CO}_3$), and limestone ($\\text{CaCO}_3$)."
+          }
+        ]
+      }
+    };
+
+    // Application State
+    const state = {
+      currentSubject: 'mathematics',
+      mode: 'practice', // 'practice' | 'exam'
+      examSubmitted: false,
+      currentIndex: {
+        mathematics: 0,
+        aptitude: 0,
+        biology: 0,
+        chemistry: 0
+      },
+      // answers[subject][questionIndex] = selectedOptionIndex (0..3)
+      answers: {
+        mathematics: {},
+        aptitude: {},
+        biology: {},
+        chemistry: {}
+      },
+      // bookmarks[subject][questionIndex] = boolean
+      bookmarks: {
+        mathematics: {},
+        aptitude: {},
+        biology: {},
+        chemistry: {}
+      },
+      manualExpOpen: false,
+      timerSeconds: 45 * 60,
+      timerInterval: null
+    };
+
+    // Initialize App
+    document.addEventListener('DOMContentLoaded', () => {
+      updateSubjectBadges();
+      renderCurrentView();
+      lucide.createIcons();
+    });
+
+    // Helper: Trigger KaTeX math rendering safely
+    function renderMath(element) {
+      if (window.renderMathInElement && element) {
+        renderMathInElement(element, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    // Update counts on subject tabs
+    function updateSubjectBadges() {
+      ['mathematics', 'aptitude', 'biology', 'chemistry'].forEach(subj => {
+        const badge = document.getElementById(`badge-${subj}`);
+        if (badge) badge.textContent = examData[subj].questions.length;
+      });
+    }
+
+    // Switch Subject Tab
+    function selectSubject(subject) {
+      state.currentSubject = subject;
+      state.manualExpOpen = false;
+
+      // Update Tab Styling
+      document.querySelectorAll('.subject-tab').forEach(btn => {
+        btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+        if (btn.id === 'tab-more') {
+          btn.classList.add('bg-slate-50', 'text-slate-500');
+        } else {
+          btn.classList.add('bg-slate-100', 'text-slate-700');
+          const badge = btn.querySelector('span');
+          if (badge) {
+            badge.classList.remove('bg-white/20', 'text-white');
+            badge.classList.add('bg-slate-200', 'text-slate-700');
+          }
+        }
+      });
+
+      const activeBtn = document.getElementById(`tab-${subject}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-slate-100', 'bg-slate-50', 'text-slate-700', 'text-slate-500');
+        activeBtn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+        const activeBadge = activeBtn.querySelector('span');
+        if (activeBadge) {
+          activeBadge.classList.remove('bg-slate-200', 'text-slate-700');
+          activeBadge.classList.add('bg-white/20', 'text-white');
+        }
+      }
+
+      if (subject === 'more') {
+        document.getElementById('subject-banner').classList.add('hidden');
+        document.getElementById('quiz-workspace').classList.add('hidden');
+        document.getElementById('more-subjects-view').classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
+
+      document.getElementById('subject-banner').classList.remove('hidden');
+      document.getElementById('quiz-workspace').classList.remove('hidden');
+      document.getElementById('more-subjects-view').classList.add('hidden');
+
+      renderCurrentView();
+    }
+
+    // Switch between Practice Mode and Exam Mode
+    function setMode(newMode) {
+      if (state.mode === newMode) return;
+      state.mode = newMode;
+      state.examSubmitted = false;
+      state.manualExpOpen = false;
+
+      const btnPractice = document.getElementById('btn-mode-practice');
+      const btnExam = document.getElementById('btn-mode-exam');
+      const timerBox = document.getElementById('exam-timer-box');
+      const submitBtn = document.getElementById('btn-submit-exam');
+      const summaryCard = document.getElementById('summary-card');
+
+      if (newMode === 'practice') {
+        btnPractice.classList.add('bg-white', 'text-indigo-600', 'shadow-sm');
+        btnPractice.classList.remove('text-slate-600');
+        btnExam.classList.remove('bg-white', 'text-indigo-600', 'shadow-sm');
+        btnExam.classList.add('text-slate-600');
+
+        timerBox.classList.add('hidden');
+        timerBox.classList.remove('flex');
+        submitBtn.classList.add('hidden');
+        summaryCard.classList.add('hidden');
+        clearInterval(state.timerInterval);
+      } else {
+        btnExam.classList.add('bg-white', 'text-indigo-600', 'shadow-sm');
+        btnExam.classList.remove('text-slate-600');
+        btnPractice.classList.remove('bg-white', 'text-indigo-600', 'shadow-sm');
+        btnPractice.classList.add('text-slate-600');
+
+        timerBox.classList.remove('hidden');
+        timerBox.classList.add('flex');
+        submitBtn.classList.remove('hidden');
+        startExamTimer();
+      }
+
+      renderCurrentView();
+    }
+
+    function startExamTimer() {
+      clearInterval(state.timerInterval);
+      state.timerSeconds = 45 * 60;
+      updateTimerUI();
+      state.timerInterval = setInterval(() => {
+        if (state.examSubmitted) {
+          clearInterval(state.timerInterval);
+          return;
+        }
+        state.timerSeconds--;
+        updateTimerUI();
+        if (state.timerSeconds <= 0) {
+          clearInterval(state.timerInterval);
+          submitExamMode();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const mins = Math.floor(state.timerSeconds / 60);
+      const secs = state.timerSeconds % 60;
+      document.getElementById('exam-timer').textContent =
+        `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function submitExamMode() {
+      state.examSubmitted = true;
+      clearInterval(state.timerInterval);
+      document.getElementById('btn-submit-exam').classList.add('hidden');
+      renderCurrentView();
+      showToast("Exam submitted! Wrong answers now show full explanations.");
+    }
+
+    // Main Render Function
+    function renderCurrentView() {
+      const subj = state.currentSubject;
+      if (subj === 'more') return;
+
+      const data = examData[subj];
+      const questions = data.questions;
+      const idx = state.currentIndex[subj];
+      const q = questions[idx];
+      const userAnswers = state.answers[subj];
+      const selectedOption = userAnswers[idx];
+      const isAnswered = selectedOption !== undefined;
+      const showFeedback = (state.mode === 'practice' && isAnswered) || (state.mode === 'exam' && state.examSubmitted);
+
+      // Banner Info
+      document.getElementById('subject-title').textContent = data.title;
+      document.getElementById('subject-booklet').textContent = data.booklet;
+      document.getElementById('subject-subtitle').textContent = data.subtitle;
+
+      // Stats Calculation
+      let answeredCount = 0;
+      let correctCount = 0;
+      let wrongCount = 0;
+
+      questions.forEach((item, i) => {
+        if (userAnswers[i] !== undefined) {
+          answeredCount++;
+          if (state.mode === 'practice' || state.examSubmitted) {
+            if (userAnswers[i] === item.correctIndex) correctCount++;
+            else wrongCount++;
+          }
+        }
+      });
+
+      document.getElementById('stat-answered').textContent = `${answeredCount} / ${questions.length}`;
+      document.getElementById('stat-correct').textContent = (state.mode === 'practice' || state.examSubmitted) ? correctCount : '—';
+      document.getElementById('stat-wrong').textContent = (state.mode === 'practice' || state.examSubmitted) ? wrongCount : '—';
+
+      // Progress Bar
+      const pct = Math.round((answeredCount / questions.length) * 100);
+      document.getElementById('question-counter-label').textContent = `Question ${idx + 1} of ${questions.length}`;
+      document.getElementById('progress-percent').textContent = `${pct}% Completed`;
+      document.getElementById('progress-bar-fill').style.width = `${pct}%`;
+
+      // Question Header Badges
+      document.getElementById('q-number-badge').textContent = `2017 EUEE Item #${q.id}`;
+      document.getElementById('q-topic-badge').textContent = q.topic;
+
+      // Bookmark Icon
+      const isBookmarked = !!state.bookmarks[subj][idx];
+      const btnBookmark = document.getElementById('btn-bookmark');
+      if (isBookmarked) {
+        btnBookmark.classList.add('text-amber-500', 'bg-amber-50');
+        btnBookmark.classList.remove('text-slate-400');
+      } else {
+        btnBookmark.classList.remove('text-amber-500', 'bg-amber-50');
+        btnBookmark.classList.add('text-slate-400');
+      }
+
+      // Passage (if any)
+      const passageBox = document.getElementById('q-passage-box');
+      if (q.passage) {
+        passageBox.classList.remove('hidden');
+        document.getElementById('q-passage-text').innerHTML = q.passage;
+      } else {
+        passageBox.classList.add('hidden');
+      }
+
+      // Question Text
+      const qTextEl = document.getElementById('q-text');
+      qTextEl.innerHTML = q.question;
+
+      // Options Rendering
+      const optionsContainer = document.getElementById('options-container');
+      optionsContainer.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      q.options.forEach((optText, optIdx) => {
+        const isSelected = selectedOption === optIdx;
+        const isCorrectOpt = q.correctIndex === optIdx;
+
+        let wrapperClass = "border-slate-200 bg-white hover:border-indigo-300 hover:bg-indigo-50/30 text-slate-800";
+        let badgeClass = "bg-slate-100 text-slate-700 border-slate-200";
+        let statusIcon = "";
+
+        if (showFeedback) {
+          if (isCorrectOpt) {
+            wrapperClass = "border-emerald-500 bg-emerald-50/80 text-emerald-950 ring-1 ring-emerald-500";
+            badgeClass = "bg-emerald-600 text-white border-emerald-600";
+            statusIcon = `<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0"></i>`;
+          } else if (isSelected && !isCorrectOpt) {
+            wrapperClass = "border-rose-500 bg-rose-50/80 text-rose-950 ring-1 ring-rose-500";
+            badgeClass = "bg-rose-600 text-white border-rose-600";
+            statusIcon = `<i data-lucide="x-circle" class="w-5 h-5 text-rose-600 shrink-0"></i>`;
+          } else {
+            wrapperClass = "border-slate-200 bg-slate-50/50 text-slate-500 opacity-75";
+          }
+        } else if (isSelected) {
+          wrapperClass = "border-indigo-600 bg-indigo-50/60 text-indigo-950 ring-1 ring-indigo-600";
+          badgeClass = "bg-indigo-600 text-white border-indigo-600";
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = showFeedback;
+        btn.onclick = () => selectAnswer(optIdx);
+        btn.className = `w-full text-left p-4 rounded-xl border transition-all flex items-center justify-between gap-3 ${wrapperClass} ${showFeedback ? 'cursor-default' : 'cursor-pointer'}`;
+
+        btn.innerHTML = `
+          <div class="flex items-center gap-3.5">
+            <span class="w-8 h-8 rounded-lg border font-bold text-xs flex items-center justify-center shrink-0 transition-colors ${badgeClass}">
+              ${letters[optIdx]}
+            </span>
+            <span class="text-sm sm:text-base font-medium leading-snug">${optText}</span>
+          </div>
+          ${statusIcon}
+        `;
+        optionsContainer.appendChild(btn);
+      });
+
+      // Explanation Box Logic:
+      // Automatically show if student selected the WRONG option!
+      // If student selected the RIGHT option, allow toggling explanation via button.
+      const expBox = document.getElementById('explanation-box');
+      const toggleBar = document.getElementById('toggle-explanation-bar');
+      const isWrong = isAnswered && selectedOption !== q.correctIndex;
+      const isRight = isAnswered && selectedOption === q.correctIndex;
+
+      if (showFeedback && (isWrong || !isAnswered || state.manualExpOpen)) {
+        expBox.classList.remove('hidden');
+        const iconWrap = document.getElementById('explanation-icon-wrap');
+        const titleEl = document.getElementById('explanation-title');
+        const pillEl = document.getElementById('correct-letter-pill');
+
+        if (isWrong) {
+          expBox.className = "mt-6 rounded-2xl border border-rose-200 bg-rose-50/70 p-5 transition-all animate-fade-in";
+          iconWrap.className = "w-9 h-9 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0 mt-0.5";
+          titleEl.className = "font-bold text-sm sm:text-base text-rose-900";
+          titleEl.textContent = `Incorrect (You chose ${letters[selectedOption]}) — Step-by-Step Explanation`;
+          pillEl.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200";
+          pillEl.textContent = `Correct Answer: ${letters[q.correctIndex]}`;
+        } else {
+          expBox.className = "mt-6 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 transition-all animate-fade-in";
+          iconWrap.className = "w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0 mt-0.5";
+          titleEl.className = "font-bold text-sm sm:text-base text-emerald-900";
+          titleEl.textContent = isRight ? "Correct! Step-by-Step Explanation" : "Unanswered — Step-by-Step Explanation";
+          pillEl.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-600 text-white";
+          pillEl.textContent = `Correct Answer: ${letters[q.correctIndex]}`;
+        }
+
+        document.getElementById('explanation-content').innerHTML = q.explanation;
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      if (showFeedback && isRight) {
+        toggleBar.classList.remove('hidden');
+        document.getElementById('btn-toggle-exp').innerHTML = state.manualExpOpen
+          ? `<i data-lucide="chevron-up" class="w-4 h-4"></i><span>Hide Explanation</span>`
+          : `<i data-lucide="lightbulb" class="w-4 h-4"></i><span>View Step-by-Step Explanation</span>`;
+      } else {
+        toggleBar.classList.add('hidden');
+      }
+
+      // Summary Card in Exam Mode
+      if (state.mode === 'exam' && state.examSubmitted) {
+        const summaryCard = document.getElementById('summary-card');
+        summaryCard.classList.remove('hidden');
+        const scorePct = Math.round((correctCount / questions.length) * 100);
+        document.getElementById('summary-score-pct').textContent = `${scorePct}%`;
+        document.getElementById('summary-score-fraction').textContent = `(${correctCount}/${questions.length} Correct)`;
+      }
+
+      // Navigation Button States
+      document.getElementById('btn-prev').disabled = idx === 0;
+      document.getElementById('btn-next').disabled = idx === questions.length - 1;
+
+      // Render Question Grid
+      renderNavigator();
+
+      // Re-initialize Icons & Render Math Formulas
+      lucide.createIcons();
+      renderMath(document.getElementById('question-card'));
+    }
+
+    function selectAnswer(optIdx) {
+      const subj = state.currentSubject;
+      const idx = state.currentIndex[subj];
+      state.answers[subj][idx] = optIdx;
+      state.manualExpOpen = false;
+      renderCurrentView();
+    }
+
+    function toggleManualExplanation() {
+      state.manualExpOpen = !state.manualExpOpen;
+      renderCurrentView();
+    }
+
+    function toggleBookmark() {
+      const subj = state.currentSubject;
+      const idx = state.currentIndex[subj];
+      state.bookmarks[subj][idx] = !state.bookmarks[subj][idx];
+      renderCurrentView();
+    }
+
+    function prevQuestion() {
+      const subj = state.currentSubject;
+      if (state.currentIndex[subj] > 0) {
+        state.currentIndex[subj]--;
+        state.manualExpOpen = false;
+        renderCurrentView();
+      }
+    }
+
+    function nextQuestion() {
+      const subj = state.currentSubject;
+      if (state.currentIndex[subj] < examData[subj].questions.length - 1) {
+        state.currentIndex[subj]++;
+        state.manualExpOpen = false;
+        renderCurrentView();
+      }
+    }
+
+    function jumpToQuestion(index) {
+      state.currentIndex[state.currentSubject] = index;
+      state.manualExpOpen = false;
+      renderCurrentView();
+    }
+
+    function renderNavigator() {
+      const subj = state.currentSubject;
+      if (subj === 'more') return;
+
+      const questions = examData[subj].questions;
+      const currentIdx = state.currentIndex[subj];
+      const userAnswers = state.answers[subj];
+      const wrongOnly = document.getElementById('filter-wrong-only').checked;
+      const showFeedback = state.mode === 'practice' || state.examSubmitted;
+
+      const grid = document.getElementById('question-grid');
+      grid.innerHTML = '';
+
+      let visibleCount = 0;
+
+      questions.forEach((q, i) => {
+        const ans = userAnswers[i];
+        const isAnswered = ans !== undefined;
+        const isWrong = showFeedback && isAnswered && ans !== q.correctIndex;
+        const isRight = showFeedback && isAnswered && ans === q.correctIndex;
+
+        if (wrongOnly && !isWrong) return;
+        visibleCount++;
+
+        let btnClass = "bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200";
+        if (isRight) {
+          btnClass = "bg-emerald-500 text-white border-emerald-600";
+        } else if (isWrong) {
+          btnClass = "bg-rose-500 text-white border-rose-600";
+        } else if (isAnswered) {
+          btnClass = "bg-indigo-600 text-white border-indigo-700";
+        }
+
+        if (i === currentIdx) {
+          btnClass += " ring-2 ring-offset-1 ring-indigo-500 font-extrabold";
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => jumpToQuestion(i);
+        btn.className = `h-9 rounded-lg border text-xs font-semibold transition-all relative flex items-center justify-center ${btnClass}`;
+        btn.textContent = i + 1;
+
+        if (state.bookmarks[subj][i]) {
+          btn.innerHTML += `<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 border border-white"></span>`;
+        }
+
+        grid.appendChild(btn);
+      });
+
+      if (visibleCount === 0 && wrongOnly) {
+        grid.innerHTML = `<div class="col-span-full text-center py-4 text-xs text-slate-400">No wrong answers recorded yet!</div>`;
+      }
+    }
+
+    function filterToFirstWrong() {
+      const subj = state.currentSubject;
+      const questions = examData[subj].questions;
+      const userAnswers = state.answers[subj];
+      const firstWrongIdx = questions.findIndex((q, i) => userAnswers[i] !== undefined && userAnswers[i] !== q.correctIndex);
+
+      if (firstWrongIdx !== -1) {
+        document.getElementById('filter-wrong-only').checked = true;
+        jumpToQuestion(firstWrongIdx);
+      } else {
+        showToast("Great job! You have no wrong answers in this subject.");
+      }
+    }
+
+    function resetCurrentSubject() {
+      const subj = state.currentSubject;
+      state.answers[subj] = {};
+      state.bookmarks[subj] = {};
+      state.currentIndex[subj] = 0;
+      state.manualExpOpen = false;
+      state.examSubmitted = false;
+      document.getElementById('filter-wrong-only').checked = false;
+      document.getElementById('summary-card').classList.add('hidden');
+      if (state.mode === 'exam') {
+        document.getElementById('btn-submit-exam').classList.remove('hidden');
+        startExamTimer();
+      }
+      renderCurrentView();
+      showToast(`Reset ${examData[subj].title} progress.`);
+    }
+
+    // Manage / Add / Export Modal Functions
+    function openManageModal() {
+      document.getElementById('manage-modal').classList.remove('hidden');
+      document.getElementById('export-json-area').value = JSON.stringify(examData, null, 2);
+      lucide.createIcons();
+    }
+
+    function closeManageModal() {
+      document.getElementById('manage-modal').classList.add('hidden');
+    }
+
+    function handleAddQuestion() {
+      const subj = document.getElementById('add-q-subject').value;
+      const topic = document.getElementById('add-q-topic').value.trim() || "General";
+      const text = document.getElementById('add-q-text').value.trim();
+      const opts = [
+        document.getElementById('add-opt-0').value.trim(),
+        document.getElementById('add-opt-1').value.trim(),
+        document.getElementById('add-opt-2').value.trim(),
+        document.getElementById('add-opt-3').value.trim()
+      ];
+      const correctIndex = parseInt(document.getElementById('add-q-correct').value, 10);
+      const explanation = document.getElementById('add-q-exp').value.trim() || "Review the core concept from the 2017 EUEE curriculum.";
+
+      if (!text || opts.some(o => !o)) {
+        showToast("Please fill in the question and all 4 options (A–D).");
+        return;
+      }
+
+      const nextId = examData[subj].questions.length + 1;
+      examData[subj].questions.push({
+        id: nextId,
+        topic,
+        question: text,
+        options: opts,
+        correctIndex,
+        explanation
+      });
+
+      // Clear form
+      document.getElementById('add-q-text').value = '';
+      [0, 1, 2, 3].forEach(i => document.getElementById(`add-opt-${i}`).value = '');
+      document.getElementById('add-q-exp').value = '';
+
+      updateSubjectBadges();
+      document.getElementById('export-json-area').value = JSON.stringify(examData, null, 2);
+      selectSubject(subj);
+      jumpToQuestion(examData[subj].questions.length - 1);
+      showToast(`Added new question to ${subj.toUpperCase()}!`);
+    }
+
+    function copyExamJSON() {
+      const textarea = document.getElementById('export-json-area');
+      textarea.select();
+      document.execCommand('copy');
+      showToast("Exam JSON copied to clipboard!");
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast-msg');
+      document.getElementById('toast-text').textContent = message;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3000);
+    }
+  </script>
+</body>
+</html>

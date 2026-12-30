@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+    <title>Awolia prep</title>
+</head>
+<style>
+    
+    
+</style>
+<body>
+     
+
+<header class="main-header">
+
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">
+            Awolia<span>Prep.</span>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="subjects.html">Subjects</a></li>
+            <li><a href="#">Resources</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+
+        <a href="#" class="login-btn">Login</a>
+
+    </nav>
+
+</header>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <p class="hero-label">YOUR FUTURE STARTS HERE</p>
+
+        <h1>
+            Learn Today.<br>
+            <span>Lead Tomorrow.</span>
+        </h1>
+
+        <p class="hero-description">
+            Welcome to Awolia Prep, your learning companion.
+            Explore subjects, access study materials and
+            prepare yourself for academic excellence.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#S" class="primary-btn">
+                Explore Subjects →
+            </a>
+
+            <a href="#" class="secondary-btn">
+                Learn More
+            </a>
+
+            <a href="2017_euee.html" class="primary-btn">
+                Past papers →
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- Awolia Prep Study Chatbot -->
+
+<button id="study-chat-btn" type="button">Ask Study AI</button>
+
+<div id="study-chat-box" hidden>
+  <div id="study-chat-header">
+    <span>Awolia Prep Assistant</span>
+    <button id="study-chat-close" type="button" aria-label="Close">&times;</button>
+  </div>
+  <div id="study-chat-messages">
+    <div class="chat-msg chat-bot">Hi! Ask me to explain a topic, summarize a concept, or help with a past paper question.</div>
+  </div>
+  <form id="study-chat-form">
+    <input id="study-chat-input" type="text" placeholder="Ask a study question..." required />
+    <button type="submit">Send</button>
+  </form>
+</div>
+
+<script>
+  const btn = document.getElementById("study-chat-btn");
+  const box = document.getElementById("study-chat-box");
+  const closeBtn = document.getElementById("study-chat-close");
+  const form = document.getElementById("study-chat-form");
+  const input = document.getElementById("study-chat-input");
+  const messages = document.getElementById("study-chat-messages");
+
+  btn.addEventListener("click", () => { box.hidden = !box.hidden; });
+  closeBtn.addEventListener("click", () => { box.hidden = true; });
+
+  function addMessage(text, sender) {
+    const div = document.createElement("div");
+    div.className = `chat-msg ${sender}`;
+    div.textContent = text;
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+    return div;
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+
+    addMessage(text, "chat-user");
+    input.value = "";
+    const loading = addMessage("Thinking...", "chat-bot");
+
+    try {
+      const res = await fetch("/.netlify/functions/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: text })
+      });
+      const data = await res.json();
+      loading.textContent = data.reply || "No response.";
+    } catch {
+      loading.textContent = "Connection error. Please try again.";
+    }
+  });
+</script>
+
+
+    <div class="hero-image">
+
+        <img src="student.jpg" alt="Student studying">
+
+    </div>
+
+</section>
+
+    <section class="subjects" id="S">
+
+    <div class="subjects-container">
+
+        <h2 class="section-title">Our Subjects</h2>
+
+        <p class="section-subtitle">
+            Explore our subjects and improve your knowledge.
+        </p>
+
+        <div class="subject-cards">
+
+            <div class="subject-card">
+                <div class="subject-icon">∑</div>
+                <h3>Mathematics</h3>
+                <p>Develop your problem-solving skills.</p>
+                <a href="math.html">Explore</a>
+            </div>
+
+            <div class="subject-card">
+                <div class="subject-icon">⚛</div>
+                <h3>Physics</h3>
+                <p>Understand the laws of our universe.</p>
+                <a href="physics.html">Explore</a>
+            </div>
+
+            <div class="subject-card">
+                <div class="subject-icon">⚗</div>
+                <h3>Chemistry</h3>
+                <p>Discover matter and its reactions.</p>
+                <a href="#">Explore</a>
+            </div>
+
+            <div class="subject-card">
+                <div class="subject-icon">🧬</div>
+                <h3>Biology</h3>
+                <p>Explore life and living organisms.</p>
+                <a href="#">Explore</a>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+<section id="about">
+<header>
+  <div class="wrap mt-0">
+    <h1>About AwoliaPrep</h1>
+    <p class="lead">Study resources for every subject, from Grade 9 to Grade 12.</p>
+  </div>
+</header>
+<main>
+  <section>
+    <h2>Our mission</h2>
+    <p>AwoliaPrep aims to make revision simple and organized, so students can find the material they need in one place and prepare with confidence.</p>
+  </section>
+  <section>
+    <h2>What we offer</h2>
+    <dl>
+      <div><dt>Short notes</dt><dd>Review the key ideas of each unit.</dd></div>
+      <div><dt>Past papers</dt><dd>Get familiar with exam questions.</dd></div>
+      <div><dt>Practice questions</dt><dd>Test your understanding and find gaps.</dd></div>
+      <div><dt>More resources</dt><dd>Extra material to support your studies.</dd></div>
+    </dl>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+  <nav>
+    <h2>About</h2>
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About us</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+  <nav>
+    <h2>Courses</h2>
+    <ul>
+      <li><a href="#">Grade 9</a></li>
+      <li><a href="#">Grade 10</a></li>
+      <li><a href="#">Grade 11</a></li>
+      <li><a href="#">Grade 12</a></li>
+      <li><a href="2017_euee.html">Past papers</a></li>
+      <li><a href="#">Practice questions</a></li>
+    </ul>
+  </nav>
+  </div>
+</footer>
+</section>
+    
+</body>
+</html>

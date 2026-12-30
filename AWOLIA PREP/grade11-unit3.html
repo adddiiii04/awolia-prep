@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 11 Unit 3: Matrices | Awolia Prep</title>
+<style>
+:root{--bg:#f7f9fa;--card:#fff;--ink:#24333d;--head:#3d5a6c;--teal:#3f6f78;--line:#d5dee3}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#141b1f;--card:#1d272d;--ink:#dde6ea;--head:#a9cbd6;--teal:#35636c;--line:#34444d}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 "Times New Roman",Times,serif}
+main{max-width:720px;margin:auto;padding:16px}
+nav a{display:block;color:var(--head);padding:4px 0}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 18px 14px;margin:18px 0}
+h3{color:var(--head);font-size:1.1rem}
+h2{color:var(--head);font-size:1.35rem}
+details{border-top:1px solid var(--line);padding:8px 0}
+summary{cursor:pointer;color:var(--head);font-weight:bold}
+header{background:var(--teal);color:#fff;text-align:center;padding:28px 16px}
+header h1{margin:0;font-size:1.9rem;line-height:1.25}
+header a{color:#fff}
+
+.downloads { text-align: center; }
+.downloads a {
+  display: inline-block;
+  min-width: 260px;
+  background: var(--teal);
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 10px 22px;
+  border-radius: 8px;
+}
+.downloads a:hover { filter: brightness(1.15); }
+
+.links a{
+  text-decoration: none;
+}
+.links a:hover{
+ color: #3498DB;
+}
+
+.main-header {
+    background-color: #172B4D;
+    border-bottom: 4px solid #F2B84B;
+    padding: 0 8%;
+}
+
+.navbar {
+    min-height: 75px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+/* LOGO */
+.logo {
+    font-size: 35px;
+    font-weight: 900;
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #F2B84B;
+}
+
+/* NAVIGATION */
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #F2B84B;
+}
+
+/* LOGIN BUTTON */
+.login-btn {
+    background-color: #F2B84B;
+    color: #172B4D;
+    padding: 11px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background-color: #FFFFFF;
+}
+
+.m{display:inline-table;vertical-align:middle;border-left:2px solid;border-right:2px solid;border-radius:8px;margin:4px}
+.p{margin:1em 0;overflow-x:auto}
+.m td{padding:0 8px;text-align:center}
+</style>
+</head>
+<body>
+
+      <header class="main-header">
+
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                Awolia<span>Prep.</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="mathematics.html">Mathematics</a></li>
+            </ul>
+
+            <a href="#" class="login-btn">Login</a>
+
+        </nav>
+
+    </header>
+
+
+
+<main>
+<nav>
+  <div class="links">
+  <a href="#s1">3.1 The concept of a matrix</a>
+  <a href="#s2">3.2 Operations on matrices</a>
+  <a href="#s3">3.3 Special types of matrices</a>
+  <a href="#s4">3.4 Elementary row operations</a>
+  <a href="#s5">3.5 Systems of linear equations</a>
+  <a href="#s6">3.6 Solutions of systems</a>
+  <a href="#s7">3.7 Inverse of a matrix</a>
+  <a href="#s8">3.8 Applications</a>
+  <a href="#review">Review questions</a>
+  </div>
+</nav>
+<section id="s1">
+<h2>3.1 The concept of a matrix</h2>
+<div class="p">A <b>matrix</b> is a rectangular array of numbers in rows and columns. A matrix with m rows and n columns has <b>order</b> m × n. The entry a<sub>ij</sub> is in row i, column j.</div>
+<div class="p"><b>Worked example:</b> A = <table class="m"><tr><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>5</td><td>6</td></tr></table> has order 2 × 3 and a<sub>23</sub> = 6.</div>
+<details><summary>Try: in A, find a<sub>12</sub></summary><div class="p">2</div></details>
+</section>
+<section id="s2">
+<h2>3.2 Operations on matrices</h2>
+<div class="p"><b>Add or subtract</b> matrices of the same order entry by entry. <b>Scalar multiplication</b> multiplies every entry.</div>
+<div class="p"><b>Product AB:</b> the columns of A must equal the rows of B. Multiply row by column and add. Usually AB ≠ BA.</div>
+<div class="p"><b>Worked example:</b> A = <table class="m"><tr><td>1</td><td>2</td></tr><tr><td>3</td><td>4</td></tr></table>, B = <table class="m"><tr><td>5</td><td>6</td></tr><tr><td>7</td><td>8</td></tr></table><br>A + B = <table class="m"><tr><td>6</td><td>8</td></tr><tr><td>10</td><td>12</td></tr></table><br>AB = <table class="m"><tr><td>19</td><td>22</td></tr><tr><td>43</td><td>50</td></tr></table></div>
+<div class="p"><b>Transpose</b> A<sup>t</sup>: rows become columns.</div>
+<details><summary>Try: find 3A</summary><div class="p">3A = <table class="m"><tr><td>3</td><td>6</td></tr><tr><td>9</td><td>12</td></tr></table></div></details>
+<details><summary>Try: find BA</summary><div class="p">BA = <table class="m"><tr><td>23</td><td>34</td></tr><tr><td>31</td><td>46</td></tr></table></div></details>
+<details><summary>Try: order of (2 × 3)(3 × 4)</summary><div class="p">2 × 4</div></details>
+</section>
+<section id="s3">
+<h2>3.3 Special types of matrices</h2>
+<ul><li><b>Square:</b> rows equal columns.</li><li><b>Zero:</b> all entries are 0.</li><li><b>Diagonal:</b> square, with zeros off the main diagonal.</li><li><b>Identity I:</b> diagonal with 1s, so AI = IA = A.</li><li><b>Triangular:</b> all zeros above or below the diagonal.</li><li><b>Symmetric:</b> A<sup>t</sup> = A. <b>Skew-symmetric:</b> A<sup>t</sup> = −A.</li></ul>
+<details><summary>Try: is <table class="m"><tr><td>2</td><td>5</td></tr><tr><td>5</td><td>1</td></tr></table> symmetric?</summary><div class="p">Yes, its transpose is the same.</div></details>
+</section>
+<section id="s4">
+<h2>3.4 Elementary row operations</h2>
+<div class="p">There are three row operations:</div>
+<ul><li>Swap two rows.</li><li>Multiply a row by a non-zero number.</li><li>Add a multiple of one row to another.</li></ul>
+<div class="p">They are used to reach <b>echelon form</b>, where each leading entry is to the right of the one above and zero rows are at the bottom.</div>
+<div class="p"><b>Worked example:</b> <table class="m"><tr><td>1</td><td>2</td></tr><tr><td>3</td><td>4</td></tr></table> with R<sub>2</sub> − 3R<sub>1</sub> gives <table class="m"><tr><td>1</td><td>2</td></tr><tr><td>0</td><td>-2</td></tr></table></div>
+</section>
+<section id="s5">
+<h2>3.5 Systems of linear equations</h2>
+<div class="p">A linear system can be written as AX = B. The <b>augmented matrix</b> [A | B] puts the constants in an extra column.</div>
+<div class="p"><b>Worked example:</b> x + y = 5 and 2x − y = 4 give <table class="m"><tr><td>1</td><td>1</td><td>5</td></tr><tr><td>2</td><td>-1</td><td>4</td></tr></table></div>
+<details><summary>Try: augmented matrix of x − y = 1, x + y = 7</summary><div class="p"><table class="m"><tr><td>1</td><td>-1</td><td>1</td></tr><tr><td>1</td><td>1</td><td>7</td></tr></table></div></details>
+</section>
+<section id="s6">
+<h2>3.6 Solutions of systems</h2>
+<div class="p">A system has <b>one solution</b>, <b>no solution</b> or <b>infinitely many</b>. Row reduce, then substitute backwards.</div>
+<div class="p"><b>Worked example:</b> <table class="m"><tr><td>1</td><td>1</td><td>5</td></tr><tr><td>2</td><td>-1</td><td>4</td></tr></table> with R<sub>2</sub> − 2R<sub>1</sub> gives <table class="m"><tr><td>1</td><td>1</td><td>5</td></tr><tr><td>0</td><td>-3</td><td>-6</td></tr></table>, so y = 2 and x = 3.</div>
+<details><summary>Try: solve x − y = 1, x + y = 7</summary><div class="p">x = 4, y = 3</div></details>
+<details><summary>Try: how many solutions has x + y = 2, 2x + 2y = 5?</summary><div class="p">None, because the equations contradict each other.</div></details>
+</section>
+<section id="s7">
+<h2>3.7 Inverse of a matrix</h2>
+<div class="p">B is the inverse of a square matrix A if AB = BA = I. To find it, row reduce [A | I] until it becomes [I | A<sup>−1</sup>].</div>
+<div class="p">For <table class="m"><tr><td>a</td><td>b</td></tr><tr><td>c</td><td>d</td></tr></table> the inverse is 1/(ad − bc) × <table class="m"><tr><td>d</td><td>-b</td></tr><tr><td>-c</td><td>a</td></tr></table>, when ad − bc ≠ 0.</div>
+<div class="p"><b>Worked example:</b> the inverse of <table class="m"><tr><td>2</td><td>1</td></tr><tr><td>5</td><td>3</td></tr></table> is <table class="m"><tr><td>3</td><td>-1</td></tr><tr><td>-5</td><td>2</td></tr></table></div>
+<details><summary>Try: inverse of <table class="m"><tr><td>4</td><td>7</td></tr><tr><td>2</td><td>6</td></tr></table></summary><div class="p"><table class="m"><tr><td>0.6</td><td>-0.7</td></tr><tr><td>-0.2</td><td>0.4</td></tr></table></div></details>
+</section>
+<section id="s8">
+<h2>3.8 Applications</h2>
+<div class="p">Matrices organise data and solve problems with several unknowns.</div>
+<div class="p"><b>Worked example:</b> 2 pens and 3 books cost 130. 4 pens and 1 book cost 110. Solving <table class="m"><tr><td>2</td><td>3</td><td>130</td></tr><tr><td>4</td><td>1</td><td>110</td></tr></table> gives a pen = 20 and a book = 30.</div>
+</section>
+<section id="review">
+<h2>Review questions</h2>
+<details><summary>1. How many entries are in a 3 × 4 matrix?</summary><div class="p">12</div></details>
+<details><summary>2. Find <table class="m"><tr><td>4</td><td>1</td></tr><tr><td>0</td><td>2</td></tr></table> − <table class="m"><tr><td>1</td><td>1</td></tr><tr><td>3</td><td>5</td></tr></table></summary><div class="p"><table class="m"><tr><td>3</td><td>0</td></tr><tr><td>-3</td><td>-3</td></tr></table></div></details>
+<details><summary>3. Does <table class="m"><tr><td>2</td><td>4</td></tr><tr><td>1</td><td>2</td></tr></table> have an inverse?</summary><div class="p">No, because ad − bc = 4 − 4 = 0.</div></details>
+<details><summary>4. Solve 2x + y = 7, x − y = 2</summary><div class="p">x = 3, y = 1</div></details>
+</section>
+<section class="downloads">
+  <h2>Downloads</h2>
+  <p><a href="grade11-unit3-notes.pdf" download>Download short notes (PDF)</a></p>
+  <p><a href="grade11-unit3-practice.pdf" download>Practice questions (PDF)</a></p>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 12 Unit 2: Introduction to Calculus | Awolia Prep</title>
+<link rel="stylesheet" href="units-style.css">
+
+</head>
+<body>
+
+      <header class="main-header">
+
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">
+                Awolia<span>Prep.</span>
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="mathematics.html">Mathematics</a></li>
+            </ul>
+
+            <a href="#" class="login-btn">Login</a>
+
+        </nav>
+
+    </header>
+
+
+
+<main>
+<nav>
+  <div class="links">
+  <a href="#s1">2.1 Introduction to derivatives</a>
+  <a href="#s2">2.2 Applications of derivatives</a>
+  <a href="#s3">2.3 Introduction to integrals</a>
+  <a href="#review">Review questions</a>
+  </div>
+</nav>
+<section id="s1">
+<h2>2.1 Introduction to derivatives</h2>
+<p>The <b>derivative</b> f'(x) is the rate of change of f, or the slope of the tangent.<br>f'(x) = lim (h → 0) of [f(x + h) − f(x)] / h</p>
+<p><b>Worked example:</b> for f(x) = x², [(x + h)² − x²] / h = 2x + h, so f'(x) = 2x.</p>
+<h3>Rules</h3>
+<ul><li><b>Power:</b> (xⁿ)′ = nxⁿ⁻¹</li><li><b>Sum:</b> (u + v)′ = u′ + v′</li><li><b>Product:</b> (uv)′ = u′v + uv′</li><li><b>Quotient:</b> (u/v)′ = (u′v − uv′) / v²</li><li><b>Chain:</b> f(g(x))′ = f′(g(x)) g′(x)</li></ul>
+<p>(sin x)′ = cos x, (cos x)′ = −sin x, (eˣ)′ = eˣ, (ln x)′ = 1/x</p>
+<p><b>Worked example:</b> y = 3x⁴ − 5x + 2 gives y' = 12x³ − 5.</p>
+<p><b>Worked example:</b> y = (2x + 1)⁵ gives y' = 10(2x + 1)⁴.</p>
+<details><summary>Try: differentiate x² sin x</summary><p>2x sin x + x² cos x</p></details>
+<details><summary>Try: differentiate x / (x + 1)</summary><p>1 / (x + 1)²</p></details>
+<details><summary>Try: differentiate e<sup>3x</sup></summary><p>3e<sup>3x</sup></p></details>
+</section>
+<section id="s2">
+<h2>2.2 Applications of derivatives</h2>
+<p>f is <b>increasing</b> where f' &gt; 0 and <b>decreasing</b> where f' &lt; 0. At a critical point f' = 0 or does not exist. A change from + to − gives a local maximum, and from − to + a local minimum.</p>
+<p><b>Worked example:</b> tangent to y = x² at x = 3: the slope is 6 and the point is (3, 9), so y = 6x − 9.</p>
+<p><b>Worked example:</b> f(x) = x³ − 3x has f'(x) = 3x² − 3 = 0 at x = ±1. Maximum (−1, 2), minimum (1, −2).</p>
+<p>Velocity is the derivative of position, and acceleration is the derivative of velocity.</p>
+<details><summary>Try: s = t² + 4t. Find the velocity at t = 3</summary><p>10</p></details>
+<details><summary>Try: largest area of a rectangle with perimeter 40</summary><p>100, a 10 by 10 square</p></details>
+</section>
+<section id="s3">
+<h2>2.3 Introduction to integrals</h2>
+<p><b>Integration</b> reverses differentiation.<br>∫ xⁿ dx = xⁿ⁺¹ / (n + 1) + C, n ≠ −1<br>∫ (1/x) dx = ln |x| + C<br>∫ eˣ dx = eˣ + C<br>∫ cos x dx = sin x + C<br>∫ sin x dx = −cos x + C</p>
+<p><b>Worked example:</b> ∫ (3x² + 2) dx = x³ + 2x + C</p>
+<p>A <b>definite integral</b> is F(b) − F(a), where F′ = f. It gives signed area, so parts below the x-axis count as negative.</p>
+<p><b>Worked example:</b> ∫ from 0 to 2 of 3x² dx = 2³ − 0³ = 8</p>
+<details><summary>Try: ∫ 4x³ dx</summary><p>x⁴ + C</p></details>
+<details><summary>Try: ∫ from 1 to 3 of 2x dx</summary><p>8</p></details>
+<details><summary>Try: area under y = x from 0 to 4</summary><p>8</p></details>
+</section>
+<section id="review">
+<h2>Review questions</h2>
+<details><summary>1. f(x) = x² + 3x. Find f'(1)</summary><p>5</p></details>
+<details><summary>2. Where is x² − 4x increasing?</summary><p>x &gt; 2</p></details>
+<details><summary>3. ∫ from 0 to 1 of (x + 1) dx</summary><p>3/2</p></details>
+<details><summary>4. Area between y = x and y = x² from 0 to 1</summary><p>1/6</p></details>
+</section>
+<section class="downloads">
+  <h2>Downloads</h2>
+  <p><a href="grade12-unit2-notes.pdf" download>Download short notes (PDF)</a></p>
+  <p><a href="grade12-unit2-practice.pdf" download>Practice questions (PDF)</a></p>
+</section>
+</main>
+</body>
+</html>
